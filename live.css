@@ -1,0 +1,22 @@
+body.live { padding: .7rem .8rem 1rem; min-width: 300px; }
+.lh { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.lstate { display: flex; align-items: center; min-width: 0; } .lstate strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lbtns { display: flex; gap: .3rem; }
+.icon-btn.small { width: 1.9rem; height: 1.9rem; }
+.eval-row { display: flex; align-items: baseline; gap: .8rem; }
+.big-eval { font-size: 2.2rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; min-width: 5.4rem; }
+.eval-meta { display: flex; flex-direction: column; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.hbar { display: flex; height: .55rem; border-radius: 4px; overflow: hidden; border: 1px solid var(--line-2); margin: .5rem 0 .2rem; }
+.hbar .hw { background: #f4f5ee; width: 50%; transition: width .25s; } .hbar .hb { background: #1b1d1b; flex: 1; }
+.live-lines { list-style: none; margin: .4rem 0; padding: 0; min-height: 2.4rem; }
+.live-lines li { display: flex; gap: .5rem; align-items: baseline; padding: .3rem 0; border-top: 1px solid var(--line); }
+.live-lines li:first-child { border-top: 0; }
+.swatch { width: .65rem; height: .65rem; border-radius: 2px; flex: none; align-self: center; }
+.live-lines .ev { min-width: 3.4rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; border-radius: 6px; padding: .05rem .3rem; background: var(--panel-2); }
+.live-lines .ev.pos { background: #e9ede0; color: #1b221c; } .live-lines .ev.neg { background: #262a27; color: #eef2ea; border: 1px solid var(--line-2); }
+.live-lines .pv { flex: 1; line-height: 1.5; } .live-lines .pv b { font-weight: 700; } .live-lines .pv i { font-style: normal; color: var(--muted); margin-right: .15rem; }
+.mini-wrap { max-width: 280px; margin: .6rem auto; }
+.lset { margin-top: .5rem; border-top: 1px solid var(--line); padding-top: .5rem; } .lset summary { cursor: pointer; color: var(--muted); }
+.field { display: grid; grid-template-columns: 1fr auto 2.6rem; gap: .5rem; align-items: center; margin: .45rem 0; }
+.field > span { grid-column: 1; } .field select { grid-column: 2 / 4; } .field input[type="range"] { grid-column: 2; width: 120px; } .field output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+body.window-mode #btn-popout, body.window-mode #btn-min, body.window-mode #btn-close { display: none; }

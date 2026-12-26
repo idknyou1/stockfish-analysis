@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockfish Live</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="live.css">
+</head>
+<body class="live">
+<header class="lh">
+  <div class="lstate"><span id="live-dot" class="pulse" hidden></span><strong id="live-status" data-i18n="live.waiting">Waiting for the board…</strong></div>
+  <div class="lbtns">
+    <button id="btn-pause" class="btn small" data-i18n="live.pause">Pause</button>
+    <button id="btn-popout" class="icon-btn small" data-i18n-title="live.popout" aria-label="Open in a separate window">⧉</button>
+    <button id="btn-min" class="icon-btn small" data-i18n-title="live.minimize" aria-label="Minimize">–</button>
+    <button id="btn-close" class="icon-btn small" data-i18n-title="live.close" aria-label="Close">✕</button>
+  </div>
+</header>
+
+<p id="lock" class="msg warn" hidden></p>
+<p id="live-error" class="msg error" hidden></p>
+
+<main id="live-main">
+  <div class="eval-row">
+    <div id="live-eval" class="big-eval" title="">0.00</div>
+    <div class="eval-meta"><span id="live-turn">–</span><span id="live-depth">–</span><span id="live-time"></span></div>
+  </div>
+  <div class="hbar" id="live-bar"><i class="hw"></i><i class="hb"></i></div>
+  <div class="progress"><i id="live-progress"></i></div>
+
+  <ol id="live-lines" class="live-lines"></ol>
+
+  <div id="mini-wrap" class="mini-wrap"><div id="mini-board"></div></div>
+  <p id="live-note" class="fineprint"></p>
+
+  <details class="lset" open>
+    <summary data-i18n="live.settings">Analysis settings</summary>
+    <label class="field"><span data-i18n="live.s.depth">Depth cap (0 = until paused)</span><input type="range" id="l-depth" min="0" max="40"><output id="o-depth"></output></label>
+    <label class="field"><span data-i18n="live.s.lines">Candidate moves</span><input type="range" id="l-multipv" min="1" max="5"><output id="o-multipv"></output></label>
+    <label class="check"><input type="checkbox" id="l-limit"><span data-i18n="live.s.limit">Limit strength</span></label>
+    <label class="field"><span data-i18n="live.s.elo">Strength (Elo)</span><input type="range" id="l-elo" min="1320" max="3190" step="10"><output id="o-elo"></output></label>
+    <label class="check"><input type="checkbox" id="l-arrows"><span data-i18n="live.s.arrows">Arrows on the Chess.com board</span></label>
+    <label class="check"><input type="checkbox" id="l-mini"><span data-i18n="live.s.mini">Mini board</span></label>
+    <label class="field"><span data-i18n="live.s.side">Side to move</span>
+      <select id="l-side"><option value="auto" data-i18n="live.side.auto">Detect automatically</option><option value="w" data-i18n="live.side.w">White</option><option value="b" data-i18n="live.side.b">Black</option></select></label>
+  </details>
+  <p class="fineprint" data-i18n="live.disclaimer">Evaluations are engine estimates, not guaranteed outcomes. Live analysis only runs on Chess.com bot games and analysis boards.</p>
+</main>
+<script type="module" src="live.js"></script>
+</body>
+</html>

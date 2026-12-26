@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockfish Analysis</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="analysis.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="icons/icon32.png" alt="" width="26" height="26"><span data-i18n="app.title">Stockfish Analysis</span></div>
+  <nav id="nav" aria-label="Main">
+    <button class="tab" data-view="dashboard" data-i18n="nav.dashboard">Dashboard</button>
+    <button class="tab" data-view="analysis" data-i18n="nav.analysis">Analysis</button>
+    <button class="tab" data-view="settings" data-i18n="nav.settings">Settings</button>
+  </nav>
+  <div class="top-right">
+    <span id="engine-chip" class="chip" role="status"><i class="dot"></i><span id="engine-chip-text"></span></span>
+    <select id="lang-quick" aria-label="Language">
+      <option value="auto" data-i18n="lang.auto">Automatic</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+    <button id="btn-help" class="icon-btn" title="?" data-i18n-title="help.title" aria-label="Keyboard shortcuts">?</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Dashboard ============ -->
+  <section id="view-dashboard" class="view">
+    <div class="dash-grid">
+      <div class="col">
+        <div class="card">
+          <h2 data-i18n="dash.new.title">Analyze a game</h2>
+          <p class="muted" data-i18n="dash.new.hint">Paste a PGN or a FEN, or open a .pgn file. Games from Chess.com open here automatically.</p>
+          <textarea id="import-text" rows="7" spellcheck="false" data-i18n-placeholder="dash.new.placeholder" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
+          <div class="row">
+            <button id="btn-import-pgn" class="btn primary" data-i18n="dash.new.pgn">Analyze PGN</button>
+            <button id="btn-import-fen" class="btn" data-i18n="dash.new.fen">Load FEN</button>
+            <label class="btn file-btn"><span data-i18n="dash.new.file">Open .pgn file</span><input id="file-pgn" type="file" accept=".pgn,.txt,text/plain" hidden></label>
+            <button id="btn-sample" class="btn ghost" data-i18n="dash.new.sample">Try a sample game</button>
+          </div>
+          <p id="import-msg" class="msg" role="alert" hidden></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="dash.recent.title">Recent games</h2><button id="btn-clear-history" class="btn ghost small" data-i18n="dash.recent.clear">Clear history</button></div>
+          <ul id="history" class="history"></ul>
+          <p id="history-empty" class="empty" data-i18n="dash.recent.empty">No analyzed games yet. Import a PGN above, or finish a game on Chess.com and press “Analyze with Stockfish”.</p>
+        </div>
+      </div>
+      <div class="col narrow">
+        <div class="card">
+          <h2 data-i18n="dash.engine.title">Engine</h2>
+          <div id="dash-engine" class="engine-status"></div>
+          <div id="dash-license" class="lic-status-row" hidden><span id="dash-license-dot" class="dot"></span><span id="dash-license-text" class="muted small"></span></div>
+          <div class="row wrap"><button id="btn-engine-test" class="btn small" data-i18n="dash.engine.test">Test Stockfish</button><button id="btn-go-settings" class="btn ghost small" data-i18n="dash.engine.settings">Engine settings</button><button id="btn-license" class="btn ghost small" type="button" data-i18n="lic.manage">License</button></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="dash.depth.title">Analysis depth</h2>
+          <div id="depth-presets" class="seg" role="group">
+            <button data-depth="12" data-movetime="1500" data-i18n="dash.depth.quick">Quick</button>
+            <button data-depth="16" data-movetime="3000" data-i18n="dash.depth.standard">Standard</button>
+            <button data-depth="20" data-movetime="8000" data-i18n="dash.depth.deep">Deep</button>
+          </div>
+          <p class="muted small" id="depth-hint"></p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="dash.live.title">Live analysis (bot games)</h2>
+          <p class="muted" data-i18n="dash.live.text">On chess.com/play/computer, open the Stockfish panel from the page button or the toolbar popup. It never runs against human opponents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Analysis ============ -->
+  <section id="view-analysis" class="view" hidden>
+    <div class="an-grid">
+      <div class="board-col">
+        <div class="player top"><span id="name-top" class="pname"></span><span id="elo-top" class="pelo"></span></div>
+        <div class="board-wrap">
+          <div id="evalbar" class="evalbar" title="">
+            <div id="evalbar-black" class="eb-black"></div>
+            <div id="evalbar-white" class="eb-white"></div>
+            <span id="evalbar-label" class="eb-label">0.0</span>
+          </div>
+          <div id="board" class="board" tabindex="0" aria-label="Chessboard"></div>
+        </div>
+        <div class="player bottom"><span id="name-bottom" class="pname"></span><span id="elo-bottom" class="pelo"></span></div>
+        <div class="controls">
+          <button id="btn-first" class="icon-btn" data-i18n-title="ctl.first" aria-label="First move">⏮</button>
+          <button id="btn-prev" class="icon-btn" data-i18n-title="ctl.prev" aria-label="Previous move">◀</button>
+          <button id="btn-next" class="icon-btn" data-i18n-title="ctl.next" aria-label="Next move">▶</button>
+          <button id="btn-last" class="icon-btn" data-i18n-title="ctl.last" aria-label="Last move">⏭</button>
+          <span class="sep"></span>
+          <button id="btn-flip" class="icon-btn" data-i18n-title="ctl.flip" aria-label="Flip board">⇅</button>
+          <button id="btn-reset" class="icon-btn" data-i18n-title="ctl.reset" aria-label="Back to the game">↺</button>
+          <label class="switch" data-i18n-title="ctl.engine"><input id="engine-toggle" type="checkbox" checked><span class="track"></span><span class="switch-text" data-i18n="ctl.engine.label">Engine</span></label>
+        </div>
+        <div id="position-info" class="position-info"></div>
+      </div>
+
+      <div class="side-col">
+        <div class="card engine-card">
+          <div class="card-head">
+            <div class="engine-title"><span id="analyzing-dot" class="pulse" hidden></span><strong id="engine-state" data-i18n="eng.idle">Engine idle</strong></div>
+            <div class="engine-meta"><span id="eng-depth">–</span><span id="eng-nps"></span></div>
+          </div>
+          <div id="eng-progress" class="progress" hidden><i></i></div>
+          <ol id="eng-lines" class="eng-lines"></ol>
+          <p id="eng-error" class="msg error" hidden></p>
+          <p class="fineprint" data-i18n="eng.disclaimer">Evaluations are estimates from a chess engine at limited depth, not guaranteed outcomes.</p>
+        </div>
+
+        <div class="card tabs-card">
+          <div class="seg tabs" id="side-tabs" role="tablist">
+            <button data-tab="moves" class="active" role="tab" data-i18n="tab.moves">Moves</button>
+            <button data-tab="report" role="tab" data-i18n="tab.report">Report</button>
+            <button data-tab="explorer" role="tab" data-i18n="tab.explorer">Openings</button>
+            <button data-tab="export" role="tab" data-i18n="tab.export">Export</button>
+          </div>
+
+          <div id="tab-moves" class="tab-pane">
+            <div id="insight" class="insight" hidden></div>
+            <div id="movelist" class="movelist" aria-label="Moves"></div>
+            <div id="variation" class="variation" hidden>
+              <div class="var-head"><span data-i18n="var.title">Your variation</span><button id="btn-var-exit" class="btn small ghost" data-i18n="var.exit">Back to the game</button></div>
+              <div id="var-moves" class="var-moves"></div>
+            </div>
+          </div>
+
+          <div id="tab-report" class="tab-pane" hidden>
+            <div id="report-empty" class="empty"></div>
+            <div id="report" hidden></div>
+          </div>
+
+          <div id="tab-explorer" class="tab-pane" hidden>
+            <p id="opening-name" class="opening-name"></p>
+            <div id="explorer-box"></div>
+          </div>
+
+          <div id="tab-export" class="tab-pane" hidden>
+            <label class="check"><input type="checkbox" id="exp-annot" checked><span data-i18n="exp.annot">Include engine annotations (evaluations, !? marks)</span></label>
+            <div class="row wrap">
+              <button id="btn-copy-pgn" class="btn" data-i18n="exp.copy.pgn">Copy PGN</button>
+              <button id="btn-save-pgn" class="btn" data-i18n="exp.save.pgn">Download .pgn</button>
+              <button id="btn-copy-fen" class="btn" data-i18n="exp.copy.fen">Copy FEN</button>
+            </div>
+            <textarea id="pgn-out" rows="9" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="card run-card">
+          <div class="row">
+            <button id="btn-analyze-game" class="btn primary" data-i18n="run.start">Analyze whole game</button>
+            <button id="btn-stop-game" class="btn danger" data-i18n="run.stop" hidden>Stop</button>
+          </div>
+          <div id="run-progress" class="progress tall" hidden><i></i></div>
+          <p id="run-text" class="muted small"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Settings ============ -->
+  <section id="view-settings" class="view" hidden>
+    <form id="settings-form" class="settings" onsubmit="return false">
+      <div class="card">
+        <h2 data-i18n="set.general">General</h2>
+        <label class="field"><span data-i18n="set.lang">Interface language</span>
+          <select id="set-lang"><option value="auto" data-i18n="lang.auto">Automatic</option><option value="en">English</option><option value="fr">Français</option></select></label>
+        <label class="field"><span data-i18n="set.theme">Theme</span>
+          <select id="set-theme"><option value="dark" data-i18n="set.theme.dark">Dark</option><option value="light" data-i18n="set.theme.light">Light</option></select></label>
+        <label class="check"><input type="checkbox" id="set-arrows"><span data-i18n="set.arrows">Show best-move arrows on the board</span></label>
+        <label class="check"><input type="checkbox" id="set-auto"><span data-i18n="set.auto">Open completed Chess.com games for analysis automatically (in a background tab)</span></label>
+        <label class="check"><input type="checkbox" id="set-explorer"><span data-i18n="set.explorer">Opening explorer from Lichess (online: sends the displayed position, never player names)</span></label>
+      </div>
+      <div class="card">
+        <h2 data-i18n="set.engine">Engine</h2>
+        <label class="field"><span data-i18n="set.build">Stockfish build</span>
+          <select id="set-build" aria-describedby="set-build-hint"><option value="lite" data-i18n="set.build.lite">Lite (fast to load, default)</option><option value="full" data-i18n="set.build.full">Full (stronger, larger download)</option></select></label>
+        <p id="set-build-hint" class="fineprint" data-i18n="set.build.hint">A license key unlocks one build only: choose the build that matches your key (Lite or Full) before activating it. A Lite key never unlocks the Full engine, and a Full key never unlocks the Lite engine. A Full key requires the full archive.</p>
+        <label class="field"><span data-i18n="set.depth">Game analysis depth</span><input type="range" id="set-depth" min="8" max="26"><output id="out-depth"></output></label>
+        <label class="field"><span data-i18n="set.movetime">Maximum time per position</span><input type="range" id="set-movetime" min="500" max="15000" step="500"><output id="out-movetime"></output></label>
+        <label class="field"><span data-i18n="set.multipv.game">Lines per position (game analysis)</span><input type="range" id="set-multipv-game" min="1" max="3"><output id="out-multipv-game"></output></label>
+        <label class="field"><span data-i18n="set.explore">Exploration depth (board analysis)</span><input type="range" id="set-explore" min="10" max="40"><output id="out-explore"></output></label>
+        <label class="field"><span data-i18n="set.multipv">Lines shown on the board</span><input type="range" id="set-multipv" min="1" max="5"><output id="out-multipv"></output></label>
+        <label class="field"><span data-i18n="set.hash">Memory (MB)</span>
+          <select id="set-hash"><option>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select></label>
+        <label class="check"><input type="checkbox" id="set-limit"><span data-i18n="set.limit">Limit engine strength</span></label>
+        <label class="field"><span data-i18n="set.elo">Strength (Elo)</span><input type="range" id="set-elo" min="1320" max="3190" step="10"><output id="out-elo"></output></label>
+      </div>
+      <div class="card">
+        <h2 data-i18n="lic.card.title">Stockfish license</h2>
+        <p class="muted small" data-i18n="lic.card.text">Stockfish only starts with a valid key checked online by the license server.</p>
+        <div class="lic-status-row"><span id="license-dot" class="dot"></span><strong id="license-status"></strong></div>
+        <p id="license-details" class="muted small"></p>
+        <div class="row wrap">
+          <button id="btn-license-change" class="btn" type="button" data-i18n="lic.change">Change key</button>
+          <button id="btn-license-check" class="btn ghost" type="button" data-i18n="lic.check">Check now</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="set.live">Live analysis (bot games)</h2>
+        <label class="field"><span data-i18n="set.live.depth">Depth cap (0 = until paused)</span><input type="range" id="set-live-depth" min="0" max="40"><output id="out-live-depth"></output></label>
+        <label class="field"><span data-i18n="set.live.multipv">Candidate moves</span><input type="range" id="set-live-multipv" min="1" max="5"><output id="out-live-multipv"></output></label>
+        <label class="check"><input type="checkbox" id="set-live-limit"><span data-i18n="set.live.limit">Limit strength</span></label>
+        <label class="field"><span data-i18n="set.live.elo">Strength (Elo)</span><input type="range" id="set-live-elo" min="1320" max="3190" step="10"><output id="out-live-elo"></output></label>
+        <label class="check"><input type="checkbox" id="set-live-board"><span data-i18n="set.live.board">Draw arrows on the Chess.com board</span></label>
+        <label class="check"><input type="checkbox" id="set-live-mini"><span data-i18n="set.live.mini">Show the mini board in the live panel</span></label>
+      </div>
+      <div class="card">
+        <h2 data-i18n="set.data">Data</h2>
+        <p class="muted" data-i18n="set.data.text">Settings and analyzed games are stored on this device only.</p>
+        <div class="row"><button id="btn-reset-settings" class="btn" data-i18n="set.reset">Restore default settings</button><button id="btn-clear-history2" class="btn danger" data-i18n="dash.recent.clear">Clear history</button></div>
+        <p class="fineprint" data-i18n="set.credits">Stockfish is free software under the GPLv3. Move generation, analysis logic and interface are original code. See LICENSES/ in the extension folder.</p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dlg-help">
+  <h2 data-i18n="help.title">Keyboard shortcuts</h2>
+  <dl class="keys">
+    <dt>← →</dt><dd data-i18n="help.nav">Previous / next move</dd>
+    <dt>Home End</dt><dd data-i18n="help.ends">First / last move</dd>
+    <dt>F</dt><dd data-i18n="help.flip">Flip the board</dd>
+    <dt>Space</dt><dd data-i18n="help.engine">Engine on / off</dd>
+    <dt>A</dt><dd data-i18n="help.analyze">Analyze the whole game</dd>
+    <dt>S</dt><dd data-i18n="help.stop">Stop the analysis</dd>
+    <dt>R</dt><dd data-i18n="help.reset">Back to the game line</dd>
+    <dt>1 2 3 4</dt><dd data-i18n="help.tabs">Moves / Report / Openings / Export</dd>
+    <dt>?</dt><dd data-i18n="help.open">Show this help</dd>
+  </dl>
+  <form method="dialog"><button class="btn primary" data-i18n="common.close">Close</button></form>
+</dialog>
+
+<dialog id="dlg-pick">
+  <h2 data-i18n="pick.title">Several games found</h2>
+  <ul id="pick-list" class="pick-list"></ul>
+  <form method="dialog"><button class="btn" data-i18n="common.cancel">Cancel</button></form>
+</dialog>
+
+<script type="module" src="analysis.js"></script>
+</body>
+</html>

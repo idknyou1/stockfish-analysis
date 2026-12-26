@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "Analyse Stockfish pour Chess.com" },
+  "extDescription": { "message": "Analyse Stockfish gratuite et locale des parties terminées de Chess.com, et analyse en direct contre les bots. Tout s'exécute dans votre navigateur." },
+  "actionTitle": { "message": "Analyse Stockfish" },
+  "cmdAnalyze": { "message": "Analyser la partie ou la position de cette page Chess.com" },
+  "cmdLive": { "message": "Activer l'analyse en direct (parties contre bots et échiquiers d'analyse uniquement)" }
+}

@@ -1,0 +1,15 @@
+﻿node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+
+# Gros binaires moteur (regénérer via: npm install stockfish && node tools/setup-engine.mjs)
+engine/stockfish-19-single.js
+engine/stockfish-19-single.wasm
+
+# Emails contenant des clés réelles
+emails/email-cle-actuelle.txt
+
+# Emails contenant des cles reelles
+emails/email-cle-actuelle.txt

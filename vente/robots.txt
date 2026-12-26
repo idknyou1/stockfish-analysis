@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stockfish-vente.pages.dev/sitemap.xml

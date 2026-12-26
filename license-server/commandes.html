@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockfish License — Commandes</title>
+<style>
+  :root { --bg:#0e100f; --panel:#151816; --panel2:#1c201d; --line:#272d28; --line2:#343b35; --text:#e7ece6; --muted:#8e9990; --accent:#6dd47e; --accent-ink:#08210e; --accent-dim:#284a2f; --warn:#e3b341; --bad:#ef6b5f; --info:#58a6ff; --full:#c9a0ff; --radius:12px; --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; --mono:ui-monospace,"Cascadia Mono",Consolas,monospace; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--font); }
+  button,input,select { font:inherit; color:inherit; }
+  [hidden] { display:none !important; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1.4rem; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  .brand { display:flex; align-items:center; gap:.7rem; }
+  .logo { width:2.2rem; height:2.2rem; border-radius:10px; background:var(--accent-dim); color:var(--accent); display:grid; place-items:center; font-size:1.3rem; font-weight:700; }
+  .brand strong { display:block; font-size:1.02rem; } .brand small { display:block; color:var(--muted); font-size:.78rem; }
+  .top-actions { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:flex-end; }
+  main { max-width:1240px; margin:0 auto; padding:1.3rem; }
+  .btn { background:var(--panel2); border:1px solid var(--line2); border-radius:8px; padding:.48rem .8rem; cursor:pointer; transition:background .15s,border-color .15s; }
+  a.btn { display:inline-flex; align-items:center; text-decoration:none; }
+  .btn:hover:not(:disabled) { border-color:var(--accent); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
+  .btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
+  .btn.danger { color:#ffb4ac; border-color:#7a3a35; }
+  .btn.small { padding:.3rem .55rem; font-size:.82rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; margin-bottom:1rem; }
+  h1,h2,h3 { margin:0 0 .55rem; line-height:1.25; } h1 { font-size:1.35rem; } h2 { font-size:1.02rem; }
+  p { margin:.35rem 0; } .muted { color:var(--muted); } .small { font-size:.84rem; } .mono { font-family:var(--mono); }
+  .msg { border:1px solid var(--line2); background:var(--panel2); border-radius:8px; padding:.55rem .7rem; }
+  .msg.error { border-color:#7a3a35; color:#ffb4ac; } .msg.ok { border-color:#2c6138; color:#a9efb7; }
+  /* Login */
+  .login-wrap { max-width:27rem; margin:8vh auto 0; }
+  .login-wrap .logo { margin-bottom:.7rem; }
+  .field { display:flex; flex-direction:column; gap:.25rem; margin:.55rem 0; }
+  .field > span, .field > label { color:var(--muted); font-size:.84rem; font-weight:600; }
+  input[type=text],input[type=password],input[type=search],input[type=number],select { width:100%; background:var(--panel2); border:1px solid var(--line2); border-radius:8px; padding:.5rem .6rem; }
+  input:focus,select:focus { border-color:var(--accent); outline:none; }
+  /* Stats */
+  .stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.7rem; margin-bottom:1rem; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:.75rem .85rem; }
+  .stat .n { display:block; font-size:1.55rem; font-weight:750; font-variant-numeric:tabular-nums; line-height:1.15; }
+  .stat .l { color:var(--muted); font-size:.8rem; }
+  .stat.pending .n { color:var(--warn); } .stat.paid .n { color:var(--accent); } .stat.cancelled .n { color:var(--bad); } .stat.revenue .n { color:var(--info); }
+  /* Filters/table */
+  .toolbar { display:flex; gap:.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:.9rem 0 .7rem; }
+  .filters { display:inline-flex; border:1px solid var(--line2); border-radius:9px; overflow:hidden; flex-wrap:wrap; }
+  .filters button { background:transparent; border:0; border-right:1px solid var(--line2); padding:.42rem .7rem; cursor:pointer; color:var(--muted); }
+  .filters button:last-child { border-right:0; }
+  .filters button.active { background:var(--accent-dim); color:var(--text); box-shadow:inset 0 -2px 0 var(--accent); }
+  .search { min-width:220px; flex:0 1 320px; }
+  .table-wrap { overflow-x:auto; margin:0 -.25rem; }
+  table { width:100%; border-collapse:collapse; min-width:980px; }
+  th,td { text-align:left; padding:.6rem .5rem; border-top:1px solid var(--line); vertical-align:top; }
+  thead th { border-top:0; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; font-weight:650; }
+  tbody tr:hover { background:var(--panel2); }
+  code.ref { display:block; font-family:var(--mono); font-size:.85rem; letter-spacing:.03em; white-space:nowrap; color:var(--accent); }
+  .sub { display:block; color:var(--muted); font-size:.78rem; margin-top:.12rem; white-space:nowrap; }
+  .emailcell { min-width:220px; }
+  .emailcell .email { display:block; word-break:break-word; }
+  .link-btn { background:none; border:0; padding:0; margin-top:.15rem; color:var(--info); font-size:.8rem; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .link-btn:hover { color:var(--accent); }
+  .amount { font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .badge { display:inline-flex; align-items:center; gap:.35rem; border-radius:999px; padding:.14rem .55rem; font-size:.78rem; font-weight:650; white-space:nowrap; border:1px solid var(--line2); }
+  .badge::before { content:""; width:.45rem; height:.45rem; border-radius:50%; background:currentColor; }
+  .badge.addon { color:var(--full); border-color:#5b3f7d; background:rgba(179,146,240,.1); }
+  .status-select { width:auto; min-width:8.4rem; border-radius:999px; padding:.22rem .55rem; font-size:.8rem; font-weight:650; cursor:pointer; }
+  .status-select.status-pending { color:var(--warn); border-color:#6b5a22; background:rgba(227,179,65,.08); }
+  .status-select.status-paid { color:var(--accent); border-color:#2c6138; background:rgba(109,212,126,.08); }
+  .status-select.status-cancelled { color:var(--bad); border-color:#7a3a35; background:rgba(239,107,95,.08); }
+  .status-select:disabled { opacity:.55; cursor:default; }
+  .acts { display:flex; flex-wrap:wrap; gap:.3rem; }
+  .empty { text-align:center; color:var(--muted); padding:1.6rem 0; }
+  .toast { position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:var(--panel2); border:1px solid var(--accent); border-radius:10px; padding:.6rem 1rem; z-index:50; box-shadow:0 8px 30px rgba(0,0,0,.5); max-width:min(92vw,32rem); }
+  .toast.error { border-color:var(--bad); color:#ffb4ac; }
+  @media (max-width:900px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">♞</span>
+    <div><strong>Stockfish License</strong><small>Bons de commande</small></div>
+  </div>
+  <div class="top-actions">
+    <a class="btn small" href="/admin">Clés de licence</a>
+    <button id="btn-refresh" class="btn small" type="button" hidden>Actualiser</button>
+    <button id="btn-logout" class="btn small" type="button" hidden>Déconnexion</button>
+  </div>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="login-view" class="login-wrap" hidden>
+    <div class="card">
+      <span class="logo" aria-hidden="true">🔐</span>
+      <h1>Connexion administrateur</h1>
+      <p class="muted small">Saisissez le secret <code class="mono">ADMIN_TOKEN</code> configuré dans les variables de votre Worker Cloudflare. Il reste uniquement dans cet onglet.</p>
+      <form id="login-form" autocomplete="off">
+        <label class="field"><span>Jeton administrateur</span>
+          <input id="login-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" spellcheck="false" required>
+        </label>
+        <p id="login-error" class="msg error" role="alert" hidden></p>
+        <button id="login-submit" class="btn primary" type="submit" style="width:100%;margin-top:.55rem">Se connecter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" hidden>
+    <div class="stats" aria-label="Statistiques des commandes">
+      <div class="stat"><span class="n" id="stat-total">–</span><span class="l">Bons de commande</span></div>
+      <div class="stat pending"><span class="n" id="stat-pending">–</span><span class="l">À vérifier</span></div>
+      <div class="stat paid"><span class="n" id="stat-paid">–</span><span class="l">Payées</span></div>
+      <div class="stat cancelled"><span class="n" id="stat-cancelled">–</span><span class="l">Annulées</span></div>
+      <div class="stat revenue"><span class="n" id="stat-revenue">–</span><span class="l">Encaissé (commandes payées)</span></div>
+    </div>
+
+    <section class="card">
+      <h1>Qui a commandé quoi</h1>
+      <p class="muted small">Chaque bon de commande est enregistré automatiquement quand un client clique sur « Payer avec PayPal » sur la page de vente. « À vérifier » signifie que le paiement PayPal reste à confirmer avant d’envoyer la clé.</p>
+
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filtrer les commandes">
+          <button type="button" data-status="all" class="active">Toutes</button>
+          <button type="button" data-status="pending">À vérifier</button>
+          <button type="button" data-status="paid">Payées</button>
+          <button type="button" data-status="cancelled">Annulées</button>
+        </div>
+        <input id="search" class="search" type="search" placeholder="Référence, e-mail ou offre…" aria-label="Rechercher une commande">
+      </div>
+      <p id="list-count" class="muted small" style="margin-top:0"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Commande</th><th>Client</th><th>Offre</th><th>Option</th><th>Montant</th><th>Statut</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+      <p id="list-empty" class="empty" hidden>Aucune commande pour ce filtre.</p>
+    </section>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SESSION_KEY = 'sf_admin_token';
+  const STATUSES = ['pending', 'paid', 'cancelled'];
+  const STATUS_LABELS = { pending: 'À vérifier', paid: 'Payée', cancelled: 'Annulée' };
+
+  let token = '';
+  let filter = 'all';
+  let query = '';
+  let searchTimer = 0;
+  let loadSeq = 0;
+  let toastTimer = 0;
+
+  /* ------------------------------------------------------------ helpers */
+  function toast(message, isError = false) {
+    const el = $('#toast');
+    el.textContent = message;
+    el.classList.toggle('error', !!isError);
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, isError ? 5000 : 3000);
+  }
+  function fmtDate(ms) {
+    if (!ms) return '—';
+    try { return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ms)); }
+    catch { return new Date(ms).toLocaleString(); }
+  }
+  function fmtEuro(cents) {
+    const value = (Number(cents) || 0) / 100;
+    try { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value); }
+    catch { return value.toFixed(2).replace('.', ',') + ' €'; }
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  async function copyEmail(text) {
+    if (!text) return;
+    try { await navigator.clipboard.writeText(text); toast('E-mail copié.'); return; }
+    catch { /* fallback below */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    toast(ok ? 'E-mail copié.' : 'Copie impossible : sélectionnez l’e-mail manuellement.', !ok);
+  }
+
+  class ApiError extends Error {
+    constructor(message, status) { super(message); this.name = 'ApiError'; this.status = status; }
+  }
+  function handleUnauthorized() {
+    token = '';
+    try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+    showLogin('Jeton administrateur invalide ou expiré.');
+  }
+  async function api(path, options = {}) {
+    const headers = { Accept: 'application/json' };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (token) headers.Authorization = 'Bearer ' + token;
+    let res;
+    try { res = await fetch('/api/admin' + path, { ...options, headers: { ...headers, ...(options.headers || {}) } }); }
+    catch { throw new ApiError('Impossible de joindre le serveur. Vérifiez votre connexion.', 0); }
+    let data = null;
+    try { data = await res.json(); } catch { /* non-JSON response */ }
+    if (res.status === 401) { handleUnauthorized(); throw new ApiError((data && data.error) || 'Jeton administrateur invalide ou expiré.', 401); }
+    if (!res.ok || !data || data.ok === false) throw new ApiError((data && data.error) || ('Erreur du serveur (HTTP ' + res.status + ').'), res.status);
+    return data;
+  }
+
+  /* ------------------------------------------------------------ auth views */
+  function showLogin(message = '') {
+    $('#login-view').hidden = false;
+    $('#app-view').hidden = true;
+    $('#btn-refresh').hidden = true;
+    $('#btn-logout').hidden = true;
+    const err = $('#login-error');
+    err.hidden = !message;
+    if (message) err.textContent = message;
+    $('#login-token').disabled = false;
+    $('#login-submit').disabled = false;
+    $('#login-submit').textContent = 'Se connecter';
+  }
+  function showApp() {
+    $('#login-view').hidden = true;
+    $('#app-view').hidden = false;
+    $('#btn-refresh').hidden = false;
+    $('#btn-logout').hidden = false;
+  }
+
+  /* ------------------------------------------------------------ stats + list */
+  function renderStats(stats) {
+    $('#stat-total').textContent = Number(stats.total) || 0;
+    $('#stat-pending').textContent = Number(stats.pending) || 0;
+    $('#stat-paid').textContent = Number(stats.paid) || 0;
+    $('#stat-cancelled').textContent = Number(stats.cancelled) || 0;
+    $('#stat-revenue').textContent = fmtEuro(stats.paidCents);
+  }
+
+  function renderList(data) {
+    const body = $('#orders-body');
+    const items = data.items || [];
+    $('#list-count').textContent = plural(data.total, 'commande trouvée', 'commandes trouvées') + (query ? ' pour « ' + query + ' »' : '');
+    const empty = $('#list-empty');
+    empty.textContent = query || filter !== 'all' ? 'Aucune commande pour ce filtre.' : 'Aucune commande enregistrée pour le moment.';
+    empty.hidden = items.length > 0;
+    body.innerHTML = items.map((it) => {
+      const st = STATUSES.includes(it.status) ? it.status : 'pending';
+      const options = STATUSES.map((s) => `<option value="${s}"${s === st ? ' selected' : ''}>${STATUS_LABELS[s]}</option>`).join('');
+      const addon = it.addon
+        ? '<span class="badge addon">Moteur complet +2&nbsp;€</span><span class="sub">Clé Complet distincte</span>'
+        : '<span class="muted">Non</span>';
+      return `<tr>
+        <td><code class="ref">${esc(it.ref)}</code><span class="sub">${esc(fmtDate(it.createdAt))}</span></td>
+        <td class="emailcell"><span class="email">${esc(it.email)}</span><button class="link-btn" type="button" data-act="copy-email" data-email="${esc(it.email)}">Copier l’e-mail</button></td>
+        <td>${esc(it.planName)}<span class="sub">${esc(it.durationLabel)}</span></td>
+        <td>${addon}</td>
+        <td><span class="amount">${esc(fmtEuro(it.totalCents))}</span></td>
+        <td><select class="status-select status-${st}" data-act="status" data-id="${esc(it.id)}" data-prev="${st}" aria-label="Statut de la commande ${esc(it.ref)}">${options}</select></td>
+        <td><div class="acts"><button class="btn small danger" type="button" data-act="delete" data-id="${esc(it.id)}" data-ref="${esc(it.ref)}">Supprimer</button></div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function refreshAll({ silent = false } = {}) {
+    if (!token) return;
+    const seq = ++loadSeq;
+    const qs = new URLSearchParams({ status: filter, q: query, limit: '200', offset: '0' });
+    try {
+      const data = await api('/orders?' + qs.toString());
+      if (seq !== loadSeq) return;
+      renderStats(data.stats || {});
+      renderList(data);
+    } catch (e) {
+      if (e.status !== 401 && !silent) toast(e.message, true);
+      throw e;
+    }
+  }
+
+  /* ------------------------------------------------------------ actions */
+  async function onStatusChange(e) {
+    const sel = e.target.closest('select[data-act="status"]');
+    if (!sel || sel.disabled) return;
+    const id = sel.dataset.id;
+    const prev = STATUSES.includes(sel.dataset.prev) ? sel.dataset.prev : 'pending';
+    const status = STATUSES.includes(sel.value) ? sel.value : '';
+    if (!status || status === prev) return;
+    sel.disabled = true;
+    sel.className = 'status-select status-' + status;
+    try {
+      await api('/orders/' + encodeURIComponent(id) + '/status', { method: 'POST', body: JSON.stringify({ status }) });
+    } catch (err) {
+      sel.disabled = false;
+      sel.value = prev;
+      sel.className = 'status-select status-' + prev;
+      if (err.status !== 401) toast(err.message, true);
+      return;
+    }
+    sel.dataset.prev = status;
+    toast('Statut de la commande mis à jour.');
+    try { await refreshAll({ silent: true }); }
+    catch (err) { sel.disabled = false; if (err.status !== 401) toast(err.message, true); }
+  }
+
+  async function onListClick(e) {
+    const copyBtn = e.target.closest('button[data-act="copy-email"]');
+    if (copyBtn) { copyEmail(copyBtn.dataset.email || ''); return; }
+    const delBtn = e.target.closest('button[data-act="delete"]');
+    if (!delBtn || delBtn.disabled) return;
+    const id = delBtn.dataset.id;
+    const ref = delBtn.dataset.ref || 'cette commande';
+    if (!confirm('Supprimer définitivement le bon de commande ' + ref + ' ?')) return;
+    delBtn.disabled = true;
+    try {
+      await api('/orders/' + encodeURIComponent(id), { method: 'DELETE' });
+      toast('Commande supprimée.');
+      await refreshAll({ silent: true });
+    } catch (err) {
+      if (err.status !== 401) toast(err.message, true);
+      delBtn.disabled = false;
+    }
+  }
+
+  /* ------------------------------------------------------------ wiring */
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = $('#login-token');
+    const value = input.value.trim();
+    const err = $('#login-error');
+    const btn = $('#login-submit');
+    if (!value) { err.hidden = false; err.textContent = 'Saisissez le jeton administrateur.'; return; }
+    token = value;
+    btn.disabled = true; btn.textContent = 'Vérification…';
+    err.hidden = true;
+    try {
+      await refreshAll({ silent: true });
+      try { sessionStorage.setItem(SESSION_KEY, token); } catch { /* ignore */ }
+      input.value = '';
+      showApp();
+    } catch (ex) {
+      token = '';
+      if (ex.status !== 401) { err.hidden = false; err.textContent = ex.message; }
+      btn.disabled = false; btn.textContent = 'Se connecter';
+    }
+  });
+  $('#btn-logout').addEventListener('click', () => {
+    token = '';
+    try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+    showLogin();
+  });
+  $('#btn-refresh').addEventListener('click', () => {
+    refreshAll().then(() => toast('Commandes actualisées.')).catch(() => {});
+  });
+  $('#filters').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-status]');
+    if (!b) return;
+    filter = STATUSES.includes(b.dataset.status) ? b.dataset.status : 'all';
+    for (const x of document.querySelectorAll('#filters button')) x.classList.toggle('active', x === b);
+    refreshAll({ silent: true }).catch(() => {});
+  });
+  $('#search').addEventListener('input', (e) => {
+    query = e.target.value.trim();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { refreshAll({ silent: true }).catch(() => {}); }, 250);
+  });
+  $('#orders-body').addEventListener('change', onStatusChange);
+  $('#orders-body').addEventListener('click', onListClick);
+  setInterval(() => {
+    if (!token || document.hidden) return;
+    refreshAll({ silent: true }).catch(() => {});
+  }, 30000);
+
+  (async function boot() {
+    try { token = sessionStorage.getItem(SESSION_KEY) || ''; } catch { token = ''; }
+    if (!token) { showLogin(); return; }
+    try {
+      await refreshAll({ silent: true });
+      showApp();
+    } catch (e) {
+      if (e.status !== 401) showLogin(e.message);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

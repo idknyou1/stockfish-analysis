@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stockfish Analysis — Analyse Stockfish 19 pour Chess.com · Pass dès 1,99 €</title>
+<meta name="description" content="Extension Chrome : analysez vos parties Chess.com terminées avec Stockfish 19 (meilleur coup, précision, gaffes, explications) et suivez vos parties contre les bots en direct. Calcul 100&nbsp;% local, clé de licence dès 1,99 €, sans abonnement, 14 jours satisfait ou remboursé.">
+<meta name="theme-color" content="#070a0f">
+<meta name="google-site-verification" content="Ip3wYaPAAE9OYGA1hqgxRCV8GLZ6cPUCwTcRSoeOYPo" />
+<meta name="google-site-verification" content="DZQu2vvlS2QMqNryspd_vc_BP2lHfWTx4UKnFZSMsbE" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stockfish Analysis — La partie est finie, l'analyse commence.">
+<meta property="og:description" content="Analyse Stockfish 19 pour vos parties Chess.com terminées et vos parties contre les bots. Calcul 100&nbsp;% local dans Chrome. Pass dès 1,99 €, sans abonnement.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://stockfish-vente.pages.dev/">
+<meta property="og:image" content="https://stockfish-vente.pages.dev/icone.png">
+<meta property="og:image:alt" content="Logo Stockfish Analysis">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stockfish Analysis - La partie est finie, l'analyse commence.">
+<meta name="twitter:description" content="Extension Chrome d'analyse d'échecs avec Stockfish 19 pour Chess.com. Calcul 100 % local.">
+<meta name="twitter:image" content="https://stockfish-vente.pages.dev/icone.png">
+<link rel="canonical" href="https://stockfish-vente.pages.dev/">
+<link rel="icon" type="image/png" href="icone.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Stockfish Analysis","description":"Extension Chrome d'analyse d'échecs : analyse Stockfish 19 des parties Chess.com terminées et analyse en direct des parties contre les bots. Calcul 100 % local.","url":"https://stockfish-vente.pages.dev/","image":"https://stockfish-vente.pages.dev/icone.png","brand":{"@type":"Brand","name":"Stockfish Analysis"},"offers":[{"@type":"Offer","name":"Pass 24 h","price":"1.99","priceCurrency":"EUR","url":"https://stockfish-vente.pages.dev/#tarifs"},{"@type":"Offer","name":"Pass Semaine","price":"11.99","priceCurrency":"EUR","url":"https://stockfish-vente.pages.dev/#tarifs"},{"@type":"Offer","name":"Pass Mois","price":"25.00","priceCurrency":"EUR","url":"https://stockfish-vente.pages.dev/#tarifs"},{"@type":"Offer","name":"Pass Année","price":"70.00","priceCurrency":"EUR","url":"https://stockfish-vente.pages.dev/#tarifs"}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vente.css">
+</head>
+<body>
+<div class="bg-aura" aria-hidden="true"></div>
+
+<!-- ================= EN-TÊTE ================= -->
+<header class="entete" id="entete">
+  <div class="conteneur entete__inner">
+    <a href="#presentation" class="logo" aria-label="Stockfish Analysis — retour en haut">
+      <span class="logo__pion logo__pion--icone" aria-hidden="true"><img src="icone.png" alt="" width="44" height="44"></span>
+      <span class="logo__texte">
+        <span class="logo__nom">Stockfish</span>
+        <span class="logo__sous">Analysis · pour Chess.com</span>
+      </span>
+    </a>
+    <div class="entete__droite">
+      <button class="licence-chip" id="cleChip" type="button" title="J’ai déjà une clé de licence">
+        <span class="licence-chip__dot" aria-hidden="true"></span>
+        <span class="licence-chip__text">J’ai une clé</span>
+        <span class="licence-chip__cta">Activer</span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#atouts">Atouts</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#methode">Méthode</a>
+        <a href="#fairplay">Fair-play</a>
+        <a href="#faq">FAQ</a>
+        <a href="#tarifs" class="nav__cta">Voir les offres</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="presentation">
+  <div class="hero-copy">
+    <p class="eyebrow">Extension Chrome · Stockfish 19 · 100&nbsp;% local</p>
+    <h1 class="hero-title">La partie est finie.<br><em>L’analyse commence.</em></h1>
+    <p class="lede">
+      Stockfish Analysis lit vos parties terminées sur Chess.com et les passe au crible
+      du moteur : meilleur coup, évaluation, précision, moments critiques et explications
+      en clair. Sur vos parties contre les bots, un panneau d’analyse en direct suit
+      chaque position.
+    </p>
+    <p class="hero-ban-note" role="note"><strong>Important :</strong> extension Chrome d’analyse d’échecs. Ne l’utilisez jamais pendant une partie contre un humain : vous risquez le <strong>bannissement de votre compte Chess.com</strong> (ou autre plateforme).</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#tarifs">Voir les offres <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#atouts">Découvrir l’extension</a>
+    </div>
+    <ul class="hero-trust" aria-label="Nos engagements">
+      <li>Parties terminées &amp; parties contre les bots</li>
+      <li>Stockfish 19 dans votre navigateur</li>
+      <li>Paiement PayPal, clé envoyée par e-mail</li>
+      <li class="hero-trust__warn">⚠️ Jamais en partie contre un humain : risque de bannissement du compte</li>
+    </ul>
+    <ul class="hero-stats">
+      <li><strong>19</strong><span>Stockfish WASM</span></li>
+      <li><strong>100&nbsp;%</strong><span>calcul local</span></li>
+      <li><strong>1,99 €</strong><span>à partir de</span></li>
+    </ul>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-board-card">
+      <div class="hero-board" id="heroBoard" aria-hidden="true"></div>
+      <svg class="hero-arrow" viewBox="0 0 8 8" aria-hidden="true">
+        <line x1="3.5" y1="7.42" x2="3.5" y2="1.02"></line>
+        <polygon points="3.5,0.42 3.16,1.06 3.84,1.06"></polygon>
+      </svg>
+      <div class="hero-board-caption">La partie de l’Opéra · Paris, 1858</div>
+    </div>
+    <div class="float-card eval-float">
+      <span class="float-label">Évaluation</span>
+      <strong class="float-eval">#</strong>
+      <span class="float-sub">Mat en 1</span>
+    </div>
+    <div class="float-card line-float">
+      <span class="float-label">Meilleur coup</span>
+      <div class="float-line"><b>17. Rd8#</b></div>
+      <span class="float-sub">Stockfish 19 · profondeur 18</span>
+    </div>
+  </div>
+</section>
+
+<div class="part-bridge" aria-hidden="true">
+  <span class="part-bridge__line"></span>
+  <span class="part-bridge__label"><b>♞</b> Pourquoi Stockfish Analysis ? <b>♞</b></span>
+  <span class="part-bridge__line"></span>
+</div>
+
+<!-- ================= ATOUTS ================= -->
+<section class="features" id="atouts">
+  <div class="section-head features-head">
+    <p class="eyebrow">Ce que vous obtenez</p>
+    <h2>Tout l’échiquier, <em>passé au crible.</em></h2>
+  </div>
+  <div class="features-grid">
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <h3>Analyse après la partie</h3>
+      <p>Sur une partie Chess.com terminée, le bouton « Analyser avec Stockfish » ouvre le tableau de bord : évaluation, meilleur coup, classement de chaque coup et précision.</p>
+      <span class="feature-tag">Parties terminées · Chess.com</span>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8h14"/><path d="M14 4l4 4-4 4"/><path d="M20 16H6"/><path d="M10 12l-4 4 4 4"/></svg></span>
+      <h3>Analyse en direct (bots)</h3>
+      <p>Sur chess.com/play/computer et l’échiquier d’analyse : évaluation, profondeur, coups candidats, flèches sur l’échiquier, pause/reprise et limite de force.</p>
+      <span class="feature-tag">Bots uniquement · jamais contre humains</span>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">♞</span>
+      <h3>Stockfish 19 en local</h3>
+      <p>Le moteur tourne dans un Web Worker, dans votre navigateur, en WebAssembly. Vos parties et positions ne partent sur aucun serveur d’analyse.</p>
+      <span class="feature-tag">WASM · 100&nbsp;% local</span>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg></span>
+      <h3>Un bilan clair et pédagogique</h3>
+      <p>Brillant, excellent choix, meilleur, très bon, bon, imprécision, erreur, gaffe : chaque coup est classé, avec précision, moments critiques et explications en langage clair.</p>
+      <span class="feature-tag">Classement · précision · explications</span>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></span>
+      <h3>Import PGN, FEN et historique</h3>
+      <p>Collez un PGN ou un FEN, ouvrez un fichier .pgn, retrouvez vos 100 dernières parties analysées et exportez la partie annotée. Noms d’ouvertures hors ligne, interface FR/EN.</p>
+      <span class="feature-tag">PGN · FEN · export</span>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.7 13.3L20 4"/><path d="M15.5 8.5l3 3"/><path d="M18.5 5.5l3 3"/></svg></span>
+      <h3>Une licence qui protège le moteur</h3>
+      <p>Sans clé valide pour la version sélectionnée, Stockfish ne démarre pas. Chaque clé ne débloque qu’un seul moteur (Lite ou Complet) ; elle est mémorisée sur l’appareil et vérifiée en ligne au démarrage puis régulièrement. Expiration ou révocation bloquent le moteur.</p>
+      <span class="feature-tag">Clé Lite ou Complet · serveur Cloudflare</span>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TARIFS ================= -->
+<section class="pricing" id="tarifs" aria-labelledby="tarifsTitre">
+  <div class="section-head pricing-head">
+    <p class="eyebrow">Quatre pass, zéro abonnement</p>
+    <h2 id="tarifsTitre">Jouez à votre <em>rythme.</em></h2>
+    <p class="pricing-sub">
+      Un pass débloque toutes les fonctions de l’extension — analyse après partie,
+      analyse en direct contre les bots, Stockfish 19 local — sans renouvellement
+      automatique. Chaque clé de licence est liée à un seul moteur : Lite par défaut,
+      Complet avec l’option +2&nbsp;€. Clé envoyée par e-mail après paiement PayPal.
+    </p>
+  </div>
+
+  <div class="plans">
+    <!-- Pass 24 h -->
+    <article class="plan" id="plan-jour" data-plan="jour">
+      <h3 class="plan__name">Pass 24 h</h3>
+      <p class="plan__desc">Pour analyser une partie à fond, tout de suite.</p>
+      <div class="plan__price">
+        <span class="plan__amount">1,99</span><span class="plan__cur">€</span><span class="plan__per">/ 24 h</span>
+      </div>
+      <p class="plan__note">Accès complet pendant 24 heures.</p>
+      <ul class="plan__features">
+        <li>Accès complet pendant 24 heures</li>
+        <li>Analyse de vos parties Chess.com terminées</li>
+        <li>Analyse en direct contre les bots</li>
+        <li>Moteur Stockfish 19 Lite local (WebAssembly)</li>
+        <li>Clé de licence Lite pour 1 appareil, envoyée par e-mail</li>
+      </ul>
+      <button class="btn btn-ghost plan__cta plan__cta--gold js-plan-cta" type="button" data-plan="jour">Choisir le pass 24 h</button>
+      <p class="plan__fine">Paiement unique · sans reconduction</p>
+    </article>
+
+    <!-- Pass Semaine : recommandé -->
+    <article class="plan plan--featured" id="plan-semaine" data-plan="semaine">
+      <span class="plan__ribbon">★ Le plus choisi</span>
+      <h3 class="plan__name">Pass Semaine</h3>
+      <p class="plan__desc">Sept jours pour creuser vos parties ou préparer un tournoi.</p>
+      <div class="plan__price">
+        <span class="plan__amount">11,99</span><span class="plan__cur">€</span><span class="plan__per">/ semaine</span>
+      </div>
+      <p class="plan__note">Accès complet pendant 7 jours.</p>
+      <ul class="plan__features">
+        <li>Accès complet pendant 7 jours</li>
+        <li>Analyse de vos parties Chess.com terminées</li>
+        <li>Analyse en direct contre les bots</li>
+        <li>Moteur Stockfish 19 Lite local (WebAssembly)</li>
+        <li>Clé de licence Lite pour 1 appareil, envoyée par e-mail</li>
+      </ul>
+      <button class="btn btn-gold plan__cta js-plan-cta" type="button" data-plan="semaine">Choisir le pass Semaine</button>
+      <p class="plan__fine">Paiement unique · sans reconduction</p>
+    </article>
+
+    <!-- Pass Mois -->
+    <article class="plan" id="plan-mois" data-plan="mois">
+      <h3 class="plan__name">Pass Mois</h3>
+      <p class="plan__desc">Le temps de progresser sur un mois entier.</p>
+      <div class="plan__price">
+        <span class="plan__amount">25</span><span class="plan__cur">€</span><span class="plan__per">/ mois</span>
+      </div>
+      <p class="plan__note">Accès complet pendant 30 jours.</p>
+      <ul class="plan__features">
+        <li>Accès complet pendant 30 jours</li>
+        <li>Analyse de vos parties Chess.com terminées</li>
+        <li>Analyse en direct contre les bots</li>
+        <li>Moteur Stockfish 19 Lite local (WebAssembly)</li>
+        <li>Clé de licence Lite pour 1 appareil, envoyée par e-mail</li>
+      </ul>
+      <button class="btn btn-ghost plan__cta plan__cta--gold js-plan-cta" type="button" data-plan="mois">Choisir le pass Mois</button>
+      <p class="plan__fine">Paiement unique · sans reconduction</p>
+    </article>
+  </div>
+
+  <!-- Pass Année -->
+  <div class="pass" id="plan-an">
+    <div class="pass__copy">
+      <span class="pass__kicker">♛ Le meilleur tarif</span>
+      <h3>Le pass Année</h3>
+      <p>
+        Toutes les fonctions pendant 365 jours : moins de 6 € par mois, un paiement
+        unique, aucun renouvellement à prévoir et l’assistance par e-mail incluse.
+      </p>
+      <ul class="plan__features pass__features">
+        <li>Accès complet pendant 1 an (365 jours)</li>
+        <li>Analyse de vos parties Chess.com terminées</li>
+        <li>Analyse en direct contre les bots</li>
+        <li>Moteur Stockfish 19 Lite local (WebAssembly)</li>
+        <li>Clé de licence Lite pour 1 appareil, envoyée par e-mail</li>
+        <li>Assistance par e-mail incluse</li>
+      </ul>
+    </div>
+    <div class="pass__buy">
+      <div class="pass__price"><strong>70</strong><span class="pass__cur">€</span><small>une seule fois</small></div>
+      <button class="btn btn-gold js-plan-cta" type="button" data-plan="an">Prendre le pass Année</button>
+      <span class="pass__fine">Paiement unique · 14 jours satisfait ou remboursé</span>
+    </div>
+  </div>
+
+  <!-- Option moteur complet -->
+  <aside class="engine-option" id="moteur-complet" aria-labelledby="moteurCompletTitre">
+    <div class="engine-option__copy">
+      <p class="eyebrow">Option à la carte · +2&nbsp;€</p>
+      <h3 id="moteurCompletTitre">Moteur Stockfish 19 <em>complet</em></h3>
+      <p>
+        Chaque pass inclut le moteur Lite, rapide à charger, et sa clé Lite dédiée. Ajoutez
+        le moteur Complet pour une analyse plus profonde à temps égal&nbsp;: l’archive passe à
+        76,4&nbsp;Mo (moteurs Lite + Complet) et vous recevez une <strong>clé Complet
+        distincte</strong>, qui ne débloque que le moteur Complet. L’option se combine avec
+        n’importe quel pass ; la durée d’accès reste celle du pass.
+      </p>
+      <ul class="engine-option__points">
+        <li>Analyse plus profonde, pleine puissance</li>
+        <li>Archive ZIP 76,4&nbsp;Mo : moteurs Lite + Complet</li>
+        <li>Clé Complet séparée : n’ouvre que le moteur Complet</li>
+        <li>Paiement unique, sans abonnement</li>
+      </ul>
+    </div>
+    <div class="engine-option__side">
+      <span class="engine-option__label">En option</span>
+      <div class="engine-option__price" aria-label="Plus 2 euros"><span>+</span><strong>2</strong><span>€</span></div>
+      <span class="engine-option__note">à cocher dans la fenêtre de paiement</span>
+    </div>
+  </aside>
+
+  <ul class="pricing-trust" aria-label="Garanties">
+    <li>Paiement sécurisé par PayPal</li>
+    <li>Sans reconduction automatique</li>
+    <li>14 jours satisfait ou remboursé</li>
+    <li>Données 100&nbsp;% locales</li>
+  </ul>
+
+  <!-- Comparatif détaillé -->
+  <div class="compare">
+    <div class="compare__head">
+      <h3>Comparer les pass</h3>
+      <p>Les mêmes outils pour tous les pass : seule la durée change. Tous incluent le moteur Lite et une clé Lite ; l’option +2&nbsp;€ ajoute l’archive complète et une clé Complet distincte, valable pour la même durée.</p>
+    </div>
+    <div class="compare-scroll" tabindex="0" role="region" aria-label="Tableau comparatif des pass">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Fonctionnalité</th>
+            <th scope="col">Pass 24 h</th>
+            <th scope="col" class="col-club">Pass Semaine</th>
+            <th scope="col">Pass Mois</th>
+            <th scope="col">Pass Année</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Durée d’accès</th>
+            <td>24 heures</td>
+            <td class="col-club">7 jours</td>
+            <td>30 jours</td>
+            <td>365 jours</td>
+          </tr>
+          <tr>
+            <th scope="row">Analyse de vos parties Chess.com terminées</th>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td class="col-club"><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Analyse en direct (parties contre les bots)</th>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td class="col-club"><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Stockfish 19 local (WebAssembly)</th>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td class="col-club"><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Classement des coups, précision et explications</th>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td class="col-club"><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Import PGN, FEN, export et historique</th>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td class="col-club"><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Assistance par e-mail</th>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td class="col-club"><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+            <td><span class="yes" role="img" aria-label="Inclus">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Reconduction automatique</th>
+            <td>Non</td>
+            <td class="col-club">Non</td>
+            <td>Non</td>
+            <td>Non</td>
+          </tr>
+          <tr>
+            <th scope="row">Prix</th>
+            <td>1,99 €</td>
+            <td class="col-club">11,99 €</td>
+            <td>25 €</td>
+            <td>70 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-hint">Faites défiler le tableau <span aria-hidden="true">→</span></p>
+  </div>
+</section>
+
+<!-- ================= COMMENT ÇA MARCHE ================= -->
+<section class="steps" id="methode">
+  <div class="section-head">
+    <p class="eyebrow">Trois gestes</p>
+    <h2>Comprendre, <em>pas deviner.</em></h2>
+  </div>
+  <ol class="steps-list">
+    <li>
+      <span class="step-num">01</span>
+      <h4>Ouvrez une partie terminée</h4>
+      <p>Sur Chess.com, le bouton « Analyser avec Stockfish » (ou Alt+Shift+A) envoie la partie dans le tableau de bord. Pas de partie sous la main ? Collez un PGN ou un FEN.</p>
+    </li>
+    <li>
+      <span class="step-num">02</span>
+      <h4>Lisez le bilan du moteur</h4>
+      <p>Stockfish 19 évalue chaque position : meilleur coup, précision, coups classés du brillant à la gaffe, moments critiques et explications en langage clair.</p>
+    </li>
+    <li>
+      <span class="step-num">03</span>
+      <h4>Rejouez et progressez</h4>
+      <p>Naviguez coup par coup, essayez une variante sur l’échiquier, exportez la partie annotée — puis testez vos idées contre les bots en analyse en direct.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= FAIR-PLAY ================= -->
+<section class="fairplay" id="fairplay">
+  <div class="fairplay-card ok">
+    <h3>Ici, on progresse</h3>
+    <ul>
+      <li>Analyser vos parties Chess.com une fois terminées.</li>
+      <li>Décortiquer une position, un PGN ou un FEN.</li>
+      <li>Analyser en direct vos parties contre les bots Chess.com et l’échiquier d’analyse.</li>
+      <li>Préparer vos ouvertures et travailler vos positions.</li>
+    </ul>
+  </div>
+  <div class="fairplay-card no">
+    <h3>Ça, c'est de la triche</h3>
+    <ul>
+      <li>Utiliser un moteur pendant une partie contre un humain (en direct / classée).</li>
+      <li>Un avantage déloyal contre un vrai adversaire.</li>
+      <li>Risque réel de <strong>bannissement de votre compte Chess.com</strong> (ou autre plateforme) — et zéro progression réelle.</li>
+    </ul>
+  </div>
+  <p class="fairplay-note">
+    <strong>Avertissement :</strong> Stockfish Analysis est une extension Chrome d’aide à l’analyse d’échecs.
+    L’utiliser pour tricher pendant une partie contre un humain peut entraîner la fermeture / le bannissement
+    de votre compte sur la plateforme de jeu. L’extension est construite pour limiter ce risque : l’analyse en direct
+    est réservée aux parties contre les bots et à l’échiquier d’analyse, et l’analyse
+    d’une partie humaine n’est proposée qu’une fois la partie terminée. Elle ne lit
+    aucune partie contre un humain en cours.
+  </p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq" aria-labelledby="faqTitre">
+  <div class="section-head faq-head">
+    <p class="eyebrow">Questions fréquentes</p>
+    <h2 id="faqTitre">Tout ce qu’il faut savoir <em>avant de commencer.</em></h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item" name="faq">
+      <summary>Comment fonctionne l’extension&nbsp;?</summary>
+      <div class="faq-a"><p>Stockfish Analysis est une extension Chrome (Manifest V3). Elle lit l’échiquier et la liste des coups des parties Chess.com, puis fait tourner Stockfish 19 compilé en WebAssembly dans votre navigateur. Sur une partie terminée, elle ouvre un tableau de bord : évaluation, meilleur coup, classement de chaque coup, précision, moments critiques et explications. Sur chess.com/play/computer, elle ajoute un panneau d’analyse en direct avec coups candidats, flèches et évaluation.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Puis-je utiliser Stockfish Analysis pendant une partie contre un humain&nbsp;?</summary>
+      <div class="faq-a"><p><strong>Non, jamais.</strong> Stockfish Analysis est une extension Chrome pour les échecs : l’utiliser pour obtenir de l’aide moteur pendant une partie contre un humain peut vous faire <strong>bannir de Chess.com</strong> (ou de toute autre plateforme). L’extension est pensée pour les parties terminées et l’entraînement contre les bots. L’analyse en direct est verrouillée sur les parties contre les bots Chess.com et l’échiquier d’analyse ; sur une partie contre un humain, elle refuse d’ouvrir le panneau et l’analyse n’est proposée qu’une fois la partie finie. Utiliser un moteur contre un adversaire en direct est de la triche — c’est contraire aux règles des plateformes d’échecs en ligne.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Faut-il un compte Chess.com ou mes identifiants&nbsp;?</summary>
+      <div class="faq-a"><p>Non. L’extension lit uniquement l’échiquier visible, la liste des coups et les noms des joueurs sur la page. Elle ne demande aucun identifiant et ne lit ni cookie ni mot de passe. Si les coups d’une partie terminée ne peuvent pas être lus sur la page, elle interroge l’archive publique et non authentifiée de Chess.com (<code>api.chess.com</code>), ou vous laisse coller le PGN.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Où tournent les calculs et que deviennent mes données&nbsp;?</summary>
+      <div class="faq-a"><p>Dans votre navigateur. Stockfish 19 s’exécute en local dans un Web Worker et aucune position n’est envoyée à un serveur d’analyse. La seule requête liée à la licence transmet votre clé, un identifiant d’installation aléatoire et la version de l’extension au serveur de licences — aucune partie, aucune position. Vos parties analysées restent dans le stockage local de Chrome (100 dernières) et se suppriment depuis le tableau de bord. L’explorateur d’ouvertures Lichess est désactivé par défaut ; si vous l’activez, seule la position affichée (FEN) est envoyée.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Comment télécharger et installer l’extension&nbsp;?</summary>
+      <div class="faq-a"><p>Téléchargez l’archive <a href="telecharger/Stockfish-Analysis-1.0.0.zip" download="Stockfish-Analysis-1.0.0.zip">Stockfish-Analysis-1.0.0.zip</a> (environ 1,3 Mo), puis décompressez-la. Dans Chrome (version 110 minimum), ouvrez <code>chrome://extensions</code>, activez « Mode développeur », cliquez sur « Charger l’extension non empaquetée » et sélectionnez le dossier <code>Stockfish-Analysis</code>. L’extension s’installe ; il reste à saisir votre clé de licence pour débloquer Stockfish.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Comment fonctionne la licence&nbsp;?</summary>
+      <div class="faq-a"><p>Après paiement, vous recevez par e-mail une clé au format <code>SF-XXXX-XXXX-XXXX-XXXX</code>, liée à un seul moteur : Lite pour un pass standard, Complet si vous avez ajouté l’option moteur complet. Dans l’extension, vérifiez d’abord la version choisie dans « Réglages → Version de Stockfish » (« Légère » pour une clé Lite, « Complète » pour une clé Complet) : la fenêtre « Activation de la licence » indique le moteur à débloquer. Collez ensuite votre clé — l’adresse du serveur, <code>https://api.stockfish-license.workers.dev</code>, est déjà pré-remplie — puis cliquez sur « Activer ». Une clé Lite n’ouvre jamais le moteur Complet, et une clé Complet n’ouvre jamais le moteur Lite. La clé est mémorisée sur l’appareil et vérifiée en ligne au démarrage de Stockfish puis régulièrement. Sans clé valide pour la version sélectionnée, le moteur ne démarre pas.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Puis-je utiliser une même clé pour le moteur Lite et le moteur Complet&nbsp;?</summary>
+      <div class="faq-a"><p>Non. Chaque clé est strictement liée à un seul moteur : une clé Lite ne débloque que le moteur Lite, une clé Complet ne débloque que le moteur Complet. Si vous possédez les deux clés, sélectionnez la version correspondante dans les réglages de l’extension avant de saisir la clé. En cas de mauvaise version, l’extension refuse l’activation et indique la version à choisir ; aucun basculement automatique vers l’autre moteur n’est effectué.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Sur combien d’appareils fonctionne une clé&nbsp;?</summary>
+      <div class="faq-a"><p>Chaque clé est prévue pour un appareil (un navigateur). Si vous avez deux clés (Lite et Complet), chacune a sa propre limite d’appareil. Vous changez d’ordinateur ou réinstallez Chrome ? Écrivez-nous avec votre référence de commande : nous libérons l’appareil pour que la clé puisse être réactivée sur le nouveau.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Les pass sont-ils sans engagement&nbsp;?</summary>
+      <div class="faq-a"><p>Oui. Pass 24 h, Semaine, Mois et Année sont des paiements uniques, sans reconduction automatique : l’accès s’arrête simplement à la fin de la période choisie. La durée court à partir de la création de la clé, c’est-à-dire dès la vérification de votre paiement. Les quatre formules offrent exactement les mêmes fonctions ; seule la durée change.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Comment se passe le paiement&nbsp;?</summary>
+      <div class="faq-a"><p>Vous choisissez un pass, puis saisissez l’e-mail qui recevra votre clé et cliquez sur « Payer avec PayPal » : le paiement sécurisé s’ouvre dans un nouvel onglet (montant et référence pré-remplis), votre e-mail étant transmis avec la commande et le bon de commande (référence, offre, option, montant, e-mail) étant enregistré sur le serveur de licences pour le suivi. Il reste à envoyer le récapitulatif pré-rempli par e-mail. Dès que le paiement est vérifié, votre clé de licence (Lite, ou clé Complet distincte si vous avez choisi l’option) et le mode d’emploi vous sont envoyés par e-mail — sous 24 h en général, souvent quelques heures.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Comment fonctionne la garantie 14 jours&nbsp;?</summary>
+      <div class="faq-a"><p>Si l’extension ne vous convient pas, écrivez-nous dans les 14 jours suivant votre commande : vous êtes remboursé intégralement, sans justification. La garantie s’applique à tous les pass, y compris le pass Année.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>L’extension fonctionne-t-elle avec d’autres sites ou formats&nbsp;?</summary>
+      <div class="faq-a"><p>Elle est conçue pour Chess.com : parties terminées, parties contre les bots et échiquier d’analyse. Vous pouvez toutefois analyser n’importe quelle partie ou position importée au format PGN ou FEN — Lichess, tournoi, livre d’ouvertures, etc.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Sur quels navigateurs fonctionne-t-elle&nbsp;?</summary>
+      <div class="faq-a"><p>Chrome (et les navigateurs Chromium compatibles), version 110 minimum. L’extension utilise Manifest V3 et Stockfish en WebAssembly ; un ordinateur récent permet simplement au moteur de monter plus vite en profondeur. L’interface est disponible en français et en anglais.</p></div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary>Qu’apporte l’option « moteur Stockfish 19 complet »&nbsp;?</summary>
+      <div class="faq-a"><p>Chaque pass inclut le moteur Lite, rapide à charger, et une clé Lite qui ne débloque que ce moteur. Pour +2&nbsp;€, vous ajoutez le moteur Complet : à temps égal, il analyse plus profond et joue plus fort. L’archive ZIP passe à 76,4&nbsp;Mo (moteurs Lite + Complet) et vous recevez en plus une <strong>clé Complet distincte</strong>, qui ne débloque que le moteur Complet. Cochez « Ajouter le moteur Stockfish 19 complet » dans la fenêtre de paiement : le montant PayPal est majoré de 2&nbsp;€ et le lien de l’archive complète apparaît dans votre récapitulatif avant de vous être envoyé par e-mail avec votre clé Complet. Après installation, choisissez « Complète (plus forte, plus lourde) » dans les réglages de l’extension <em>avant</em> d’activer la clé Complet. Une clé Lite ne peut pas activer le moteur Complet, et la clé Complet ne peut pas activer le moteur Lite. La durée d’accès reste celle de votre pass.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= DERNIER APPEL ================= -->
+<section class="sales-cta" aria-labelledby="salesCtaTitre">
+  <div class="sales-cta-card">
+    <p class="eyebrow">Prêt à mieux jouer ?</p>
+    <h2 id="salesCtaTitre">La prochaine partie,<br><em>vous la comprendrez.</em></h2>
+    <p class="sales-cta-text">
+      Choisissez votre pass, recevez votre clé par e-mail et débloquez Stockfish 19
+      dans Chrome. Paiement unique, sans reconduction, et 14 jours satisfait ou
+      remboursé.
+    </p>
+    <div class="sales-cta-actions">
+      <a href="#tarifs" class="btn btn-gold">Choisir mon pass <span aria-hidden="true">→</span></a>
+      <button class="btn btn-ghost" type="button" data-open-activation>J’ai déjà une clé</button>
+    </div>
+    <p class="sales-cta-note">Paiement sécurisé par PayPal · Clé envoyée sous 24 h · Aucun abonnement</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= PIED DE PAGE ================= -->
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a href="#presentation" class="logo">
+          <span class="logo__pion logo__pion--icone" aria-hidden="true"><img src="icone.png" alt="" width="44" height="44"></span>
+          <span class="logo__texte">
+            <span class="logo__nom">Stockfish</span>
+            <span class="logo__sous">Analysis · pour Chess.com</span>
+          </span>
+        </a>
+        <p>
+          <b>Stockfish Analysis</b> est une extension Chrome d’analyse d’échecs :
+          parties Chess.com terminées passées au crible de Stockfish 19, analyse en
+          direct contre les bots, et calcul 100&nbsp;% local dans votre navigateur.
+        </p>
+      </div>
+      <div class="pied__col">
+        <h4>L’extension</h4>
+        <a href="#atouts">Atouts</a>
+        <a href="telecharger/Stockfish-Analysis-1.0.0.zip" download="Stockfish-Analysis-1.0.0.zip">Télécharger l’extension (ZIP)</a>
+        <a href="#tarifs">Tarifs et pass</a>
+        <a href="#methode">Méthode</a>
+        <a href="#faq">Questions fréquentes</a>
+        <a href="#fairplay">Fair-play</a>
+        <button class="pied__lien" type="button" data-open-activation>J’ai une clé — comment l’activer ?</button>
+      </div>
+      <div class="pied__col">
+        <h4>Bon à savoir</h4>
+        <p class="pied__info">Paiement unique par PayPal, sans abonnement ni reconduction.</p>
+        <p class="pied__info">14 jours satisfait ou remboursé, tous pass compris.</p>
+        <p class="pied__info">Option moteur Stockfish 19 complet : +2&nbsp;€, clé Complet distincte, sans abonnement.</p>
+        <p class="pied__info">Une clé = un moteur (Lite ou Complet). Clé valable pour 1 appareil, libération sur demande.</p>
+      </div>
+      <div class="pied__col">
+        <h4>Devise</h4>
+        <p class="pied__devise">
+          « Gens una sumus »<br>
+          <span>Nous sommes une famille</span>
+        </p>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <span>© <b id="annee">2026</b> · Stockfish Analysis — propulsé par <b>Stockfish 19</b> (GPLv3) · Sans affiliation avec Chess.com ni PayPal</span>
+      <span class="pied__signature">64 cases, une infinité de mondes</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Fenêtre de commande / activation -->
+<div class="modal" id="checkoutModal" hidden>
+  <div class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitre" tabindex="-1">
+    <button class="checkout-close" type="button" id="checkoutClose" aria-label="Fermer la fenêtre">×</button>
+
+    <div id="checkoutBody">
+      <p class="eyebrow" id="checkoutEyebrow">Votre commande</p>
+      <h4 id="checkoutTitre">Pass Semaine</h4>
+      <div class="checkout-plan">
+        <div class="checkout-plan__row">
+          <span class="checkout-plan__name" id="checkoutPlanName">Accès complet</span>
+          <span class="checkout-plan__badge" id="checkoutBadge">7 jours</span>
+        </div>
+        <div class="checkout-plan__price">
+          <strong id="checkoutPrice">11,99 €</strong>
+          <span id="checkoutPer">/ semaine</span>
+        </div>
+        <p class="checkout-plan__note" id="checkoutNote">Paiement unique — accès complet pendant 7 jours, sans reconduction.</p>
+        <ul class="checkout-includes" id="checkoutIncludes"></ul>
+        <label class="checkout-addon" for="checkoutAddon">
+          <input type="checkbox" id="checkoutAddon" name="checkoutAddon">
+          <span class="checkout-addon__text">
+            <b>Ajouter le moteur Stockfish 19 complet <span class="checkout-addon__price">+2&nbsp;€</span></b>
+            <span>Archive 76,4&nbsp;Mo (moteurs Lite + Complet) + clé Complet distincte, qui ne débloque que le moteur Complet — cumulable avec ce pass.</span>
+          </span>
+        </label>
+      </div>
+
+      <form id="checkoutForm" novalidate>
+        <label class="checkout-label" for="checkoutEmail">Votre e-mail (pour recevoir votre clé de licence)</label>
+        <input class="checkout-input" type="email" id="checkoutEmail" name="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required aria-describedby="checkoutError">
+        <p class="checkout-error" id="checkoutError" role="alert" hidden>Merci de saisir une adresse e-mail valide.</p>
+        <button class="btn btn-gold" type="submit" id="checkoutSubmit">Payer 11,99 € avec PayPal</button>
+      </form>
+      <p class="checkout-trust">Votre e-mail est joint à la commande · Paiement sécurisé par PayPal dans un nouvel onglet · Sans reconduction</p>
+      <p class="checkout-alt">
+        <button class="checkout-link" type="button" data-open-activation>J’ai déjà une clé — comment l’activer ?</button>
+      </p>
+    </div>
+
+    <div class="checkout-done" id="checkoutDone" tabindex="-1" hidden>
+      <p class="eyebrow">Paiement et envoi</p>
+      <h4 id="checkoutDoneTitre">Votre commande est prête</h4>
+      <p id="checkoutDoneText"></p>
+      <p class="checkout-opened" id="checkoutOpenedNote" role="status"></p>
+      <div class="checkout-ref">
+        <span>Référence de commande</span>
+        <strong id="checkoutOrderRef">CMD-20261225-AB12</strong>
+      </div>
+      <ol class="checkout-steps">
+        <li><b>Payez par PayPal</b><span>Le paiement s’ouvre dans un nouvel onglet avec le montant et la référence pré-remplis ; votre e-mail est joint à la commande. S’il est bloqué, cliquez sur le bouton « Payer … avec PayPal » ci-dessous.</span></li>
+        <li><b>Envoyez le récapitulatif par e-mail</b><span>Après paiement, envoyez le message pré-rempli à stockfish.analysis.licence@gmail.com (offre, montant et référence y figurent déjà). Dès que le paiement est vérifié, vous recevez votre clé et le mode d’emploi (clé Lite, ou clé Complet distincte + lien de l’archive complète si vous avez choisi le moteur complet).</span></li>
+      </ol>
+      <a class="btn btn-gold checkout-paypal" id="checkoutPaypalBtn" href="#" target="_blank" rel="noopener noreferrer">Payer 11,99 € avec PayPal</a>
+      <a class="btn btn-ghost checkout-mail" id="checkoutMailBtn" href="#">Envoyer ma commande par e-mail</a>
+      <button class="btn btn-ghost checkout-copy" type="button" id="checkoutCopyBtn">Copier le récapitulatif</button>
+      <p class="checkout-done-note" id="checkoutDoneTrust">Délai habituel : sous 24 h (souvent quelques heures) · sans reconduction</p>
+      <div class="checkout-methods-wrap">
+        <p class="checkout-methods-title">Moyen de paiement accepté</p>
+        <ul class="checkout-methods" id="checkoutMethods"></ul>
+      </div>
+      <p class="checkout-done-note checkout-paypal-note">Le paiement est traité par PayPal. La clé de licence n’est envoyée qu’après vérification du paiement.</p>
+      <div class="checkout-download">
+        <div class="checkout-download__text">
+          <b>L’extension à installer</b>
+          <span>ZIP · 1,3 Mo · Chrome 110+</span>
+        </div>
+        <a class="checkout-download__btn" id="checkoutDownloadBtn" href="telecharger/Stockfish-Analysis-1.0.0.zip" download="Stockfish-Analysis-1.0.0.zip">Télécharger</a>
+      </div>
+      <div class="checkout-download checkout-download--full" id="checkoutDownloadFull" hidden>
+        <div class="checkout-download__text">
+          <b>Option moteur complet — archive à installer</b>
+          <span>ZIP · 76,4 Mo · moteurs Lite + Complet · activez ensuite votre clé Complet avec la version « Complète » sélectionnée dans les réglages</span>
+        </div>
+        <a class="checkout-download__btn" id="checkoutDownloadFullBtn" href="#" target="_blank" rel="noopener noreferrer">Télécharger sur MEGA</a>
+      </div>
+      <div class="checkout-done-actions">
+        <button class="btn btn-ghost" type="button" data-open-activation>J’ai reçu ma clé — comment l’activer ?</button>
+        <button class="btn btn-ghost" type="button" id="checkoutDoneClose">Fermer</button>
+      </div>
+    </div>
+
+    <div class="checkout-done checkout-activate" id="checkoutActivate" tabindex="-1" hidden>
+      <p class="eyebrow">Activation</p>
+      <h4 id="checkoutActivateTitre">Activer ma clé dans l’extension</h4>
+      <p class="checkout-activate-text">Votre clé s’active dans l’extension Stockfish Analysis, pas sur cette page.</p>
+      <a class="btn btn-gold activate-download" id="activateDownloadBtn" href="telecharger/Stockfish-Analysis-1.0.0.zip" download="Stockfish-Analysis-1.0.0.zip">Télécharger l’extension — ZIP (1,3 Mo)</a>
+      <ol class="activate-steps">
+        <li><b>Installez l’extension</b> : décompressez le ZIP, ouvrez <code>chrome://extensions</code>, activez <i>Mode développeur</i>, cliquez sur <i>Charger l’extension non empaquetée</i> et sélectionnez le dossier <code>Stockfish-Analysis</code>.</li>
+        <li>Ouvrez le <b>tableau de bord</b> de l’extension (icône dans la barre d’outils). Chaque clé ne débloque qu’un seul moteur : vérifiez dans <b>Réglages → Version de Stockfish</b> que la version correspond à votre clé (<i>Légère</i> pour une clé Lite, <i>Complète</i> pour une clé Complet, avec l’archive complète installée).</li>
+        <li>Ouvrez la fenêtre <b>Activation de la licence</b> (bouton <b>Licence</b>) : le moteur à débloquer (<i>Lite</i> ou <i>Complet</i>) doit correspondre à votre clé. Vérifiez l’adresse du serveur de licences :
+          <div class="activate-server">
+            <code id="activateServerUrl">https://api.stockfish-license.workers.dev</code>
+            <button class="mini-btn" type="button" id="activateCopyServer">Copier</button>
+          </div>
+        </li>
+        <li>Collez votre clé <b>SF-XXXX-XXXX-XXXX-XXXX</b> reçue par e-mail, puis cliquez sur <b>Activer</b> : Stockfish est débloqué pour cette version.</li>
+        <li>Dans le tableau de bord, cliquez sur <b>Tester Stockfish</b> pour vérifier que le moteur démarre correctement.</li>
+      </ol>
+      <p class="checkout-done-note">Sans clé valide pour la version sélectionnée, le moteur ne démarre pas. Une clé Lite n’ouvre jamais le moteur Complet, et une clé Complet n’ouvre jamais le moteur Lite. La clé est liée à cet appareil et vérifiée en ligne au démarrage puis régulièrement.</p>
+      <div class="checkout-done-actions">
+        <button class="btn btn-gold" type="button" id="activationBack">Retour aux offres</button>
+        <button class="btn btn-ghost" type="button" id="activationClose">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vente.js"></script>
+</body>
+</html>

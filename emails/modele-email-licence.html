@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ta licence Stockfish Analysis — clé d'activation</title>
+</head>
+<body style="margin:0;padding:24px;background:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1f2328;line-height:1.55;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:28px 32px;">
+    <h1 style="margin:0 0 18px;font-size:22px;color:#111827;">Ta licence Stockfish Analysis</h1>
+    <p style="margin:0 0 14px;">Bonjour {{PRENOM}},</p>
+    <p style="margin:0 0 18px;">Voici ta clé de licence pour l’extension <strong>Stockfish Analysis</strong> :</p>
+    <div style="margin:0 0 20px;padding:16px 18px;background:#f8fafc;border:1px solid #dbeafe;border-radius:8px;">
+      <p style="margin:0 0 8px;"><strong>Clé de licence :</strong> <code style="font-size:15px;font-family:Consolas,Menlo,monospace;color:#0f172a;">{{CLE}}</code></p>
+      <p style="margin:0 0 8px;"><strong>Moteur de cette clé :</strong> {{MOTEUR}} (Lite ou Complet)</p>
+      <p style="margin:0 0 8px;"><strong>Serveur de licences :</strong> <a href="https://api.stockfish-license.workers.dev" style="color:#2563eb;">https://api.stockfish-license.workers.dev</a></p>
+      <p style="margin:0;"><strong>Valable jusqu’au :</strong> {{DATE_EXPIRATION}}</p>
+    </div>
+    <p style="margin:0 0 18px;padding:12px 14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;font-size:14px;">
+      <strong>Important : chaque clé ne débloque qu’un seul moteur.</strong><br>
+      Une clé <strong>Lite</strong> débloque uniquement le moteur Lite ; une clé <strong>Complet</strong> débloque uniquement le moteur Complet. Une clé Lite n’ouvre pas le moteur Complet, et une clé Complet n’ouvre pas le moteur Lite.
+    </p>
+    <h2 style="margin:22px 0 10px;font-size:17px;color:#111827;">Installation et activation</h2>
+    <ol style="margin:0 0 18px;padding-left:22px;">
+      <li style="margin-bottom:8px;">Installe l’extension Stockfish Analysis dans Chrome (dossier ou lien fourni). Si tu l’installes manuellement : ouvre <code>chrome://extensions</code>, active « Mode développeur », puis clique sur « Charger l’extension non empaquetée » et sélectionne le dossier de l’extension.
+        <ul style="margin:6px 0 0;padding-left:20px;">
+          <li>Pour une clé Lite : utilise l’archive lite standard (ZIP, 1,3 Mo).</li>
+          <li>Pour une clé Complet : utilise l’archive complète (ZIP, 76,4 Mo) dont le lien figure plus bas.</li>
+        </ul>
+      </li>
+      <li style="margin-bottom:8px;">Ouvre le tableau de bord de l’extension Stockfish Analysis.</li>
+      <li style="margin-bottom:8px;">Choisis la version de Stockfish correspondant à ta clé : dans « Réglages » → « Version de Stockfish », sélectionne « Légère (chargement rapide, par défaut) » pour une clé Lite, ou « Complète (plus forte, plus lourde) » pour une clé Complet. Si la fenêtre d’activation est ouverte au premier lancement, clique sur « Fermer » pour accéder aux réglages, puis rouvre-la avec le bouton « Licence ».</li>
+      <li style="margin-bottom:8px;">Dans la fenêtre « Activation de la licence », vérifie que le moteur indiqué (« Moteur à débloquer ») correspond à ta clé (Lite ou Complet) et que l’adresse du serveur de licences est bien <code>https://api.stockfish-license.workers.dev</code>.</li>
+      <li style="margin-bottom:8px;">Colle la clé de licence ci-dessus, puis clique sur « Activer ».</li>
+      <li>Clique sur « Tester Stockfish » pour vérifier que le moteur démarre correctement.</li>
+    </ol>
+    <h2 style="margin:22px 0 10px;font-size:17px;color:#111827;">Archive du moteur Stockfish 19 complet (pour les clés Complet)</h2>
+    <div style="margin:0 0 18px;padding:14px 16px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;">
+      <p style="margin:0 0 8px;">Si tu as commandé l’option <strong>moteur Stockfish 19 complet</strong> (+2 €) et reçu une clé Complet, télécharge l’archive complète (ZIP, 76,4 Mo) :</p>
+      <p style="margin:0 0 8px;"><a href="https://mega.nz/file/ae5mXawY#uulxbk7ZHhXBc60NjGxfetiBYnOfi4Rt5B0vJO-c8Lo" style="color:#2563eb;word-break:break-all;">https://mega.nz/file/ae5mXawY#uulxbk7ZHhXBc60NjGxfetiBYnOfi4Rt5B0vJO-c8Lo</a></p>
+      <p style="margin:0;">Décompresse-la, puis charge le dossier <code>Stockfish-Analysis</code> dans Chrome à la place de la version lite (même procédure qu’au point 1). Dans les réglages de l’extension, choisis « Version de Stockfish : Complète (plus forte, plus lourde) » avant d’activer ta clé Complet, puis clique sur « Tester Stockfish ».</p>
+    </div>
+    <p style="margin:0 0 14px;padding:12px 14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;font-size:14px;">
+      <strong>Important :</strong> sans clé valide pour la version sélectionnée, le moteur Stockfish ne démarre pas. La clé est vérifiée en ligne au démarrage et régulièrement. Conserve-la précieusement et ne la partage pas.
+    </p>
+    <p style="margin:0 0 14px;">En cas de problème, réponds simplement à cet e-mail.</p>
+    <p style="margin:0;">Bon jeu et bonnes analyses !</p>
+    <p style="margin:18px 0 0;color:#4b5563;">{{SIGNATURE}}</p>
+  </div>
+</body>
+</html>

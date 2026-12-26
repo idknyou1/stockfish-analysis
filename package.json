@@ -1,0 +1,20 @@
+{
+  "name": "stockfish-analysis-for-chesscom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension: local Stockfish (WASM) analysis for Chess.com",
+  "scripts": {
+    "setup-engine": "node tools/setup-engine.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

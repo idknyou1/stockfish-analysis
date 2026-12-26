@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockfish License — Administration</title>
+<style>
+  :root { --bg:#0e100f; --panel:#151816; --panel2:#1c201d; --line:#272d28; --line2:#343b35; --text:#e7ece6; --muted:#8e9990; --accent:#6dd47e; --accent-ink:#08210e; --accent-dim:#284a2f; --warn:#e3b341; --bad:#ef6b5f; --info:#58a6ff; --radius:12px; --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; --mono:ui-monospace,"Cascadia Mono",Consolas,monospace; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--font); }
+  button,input,select { font:inherit; color:inherit; }
+  [hidden] { display:none !important; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1.4rem; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  .brand { display:flex; align-items:center; gap:.7rem; }
+  .logo { width:2.2rem; height:2.2rem; border-radius:10px; background:var(--accent-dim); color:var(--accent); display:grid; place-items:center; font-size:1.3rem; font-weight:700; }
+  .brand strong { display:block; font-size:1.02rem; } .brand small { display:block; color:var(--muted); font-size:.78rem; }
+  .top-actions { display:flex; gap:.5rem; }
+  main { max-width:1240px; margin:0 auto; padding:1.3rem; }
+  .btn { background:var(--panel2); border:1px solid var(--line2); border-radius:8px; padding:.48rem .8rem; cursor:pointer; transition:background .15s,border-color .15s; }
+  a.btn { display:inline-flex; align-items:center; text-decoration:none; }
+  .btn:hover:not(:disabled) { border-color:var(--accent); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
+  .btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
+  .btn.danger { color:#ffb4ac; border-color:#7a3a35; }
+  .btn.small { padding:.3rem .55rem; font-size:.82rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; margin-bottom:1rem; }
+  h1,h2,h3 { margin:0 0 .55rem; line-height:1.25; } h1 { font-size:1.35rem; } h2 { font-size:1.02rem; }
+  p { margin:.35rem 0; } .muted { color:var(--muted); } .small { font-size:.84rem; } .mono { font-family:var(--mono); }
+  .msg { border:1px solid var(--line2); background:var(--panel2); border-radius:8px; padding:.55rem .7rem; }
+  .msg.error { border-color:#7a3a35; color:#ffb4ac; } .msg.ok { border-color:#2c6138; color:#a9efb7; }
+  /* Login */
+  .login-wrap { max-width:27rem; margin:8vh auto 0; }
+  .login-wrap .logo { margin-bottom:.7rem; }
+  .field { display:flex; flex-direction:column; gap:.25rem; margin:.55rem 0; }
+  .field > span, .field > label { color:var(--muted); font-size:.84rem; font-weight:600; }
+  input[type=text],input[type=password],input[type=number],select { width:100%; background:var(--panel2); border:1px solid var(--line2); border-radius:8px; padding:.5rem .6rem; }
+  input:focus,select:focus { border-color:var(--accent); outline:none; }
+  /* Stats */
+  .stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.7rem; margin-bottom:1rem; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:.75rem .85rem; }
+  .stat .n { display:block; font-size:1.55rem; font-weight:750; font-variant-numeric:tabular-nums; line-height:1.15; }
+  .stat .l { color:var(--muted); font-size:.8rem; }
+  .stat.active .n { color:var(--accent); } .stat.expired .n { color:var(--warn); } .stat.revoked .n { color:var(--bad); }
+  /* Layout generator */
+  .grid2 { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:1rem; align-items:start; }
+  .grid2 > .card { margin-bottom:1rem; }
+  .row { display:flex; gap:.5rem; align-items:end; flex-wrap:wrap; } .row > * { flex:1 1 8rem; }
+  .hint { color:var(--muted); font-size:.82rem; }
+  .keybox { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; background:var(--panel2); border:1px dashed var(--line2); border-radius:9px; padding:.6rem .7rem; margin:.5rem 0; }
+  .keybox code { flex:1; min-width:12rem; font-family:var(--mono); font-size:.98rem; letter-spacing:.05em; color:var(--accent); word-break:break-all; }
+  /* Filters/table */
+  .toolbar { display:flex; gap:.6rem; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:.7rem; }
+  .filters { display:inline-flex; border:1px solid var(--line2); border-radius:9px; overflow:hidden; flex-wrap:wrap; }
+  .filters button { background:transparent; border:0; border-right:1px solid var(--line2); padding:.42rem .7rem; cursor:pointer; color:var(--muted); }
+  .filters button:last-child { border-right:0; }
+  .filters button.active { background:var(--accent-dim); color:var(--text); box-shadow:inset 0 -2px 0 var(--accent); }
+  .search { min-width:220px; flex:0 1 280px; }
+  .table-wrap { overflow-x:auto; margin:0 -.25rem; }
+  table { width:100%; border-collapse:collapse; min-width:1080px; }
+  th,td { text-align:left; padding:.55rem .5rem; border-top:1px solid var(--line); vertical-align:top; }
+  thead th { border-top:0; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; font-weight:650; }
+  tbody tr:hover { background:var(--panel2); }
+  td.keycell { min-width:235px; } td.keycell code { display:block; font-family:var(--mono); font-size:.85rem; letter-spacing:.03em; white-space:nowrap; }
+  .note { display:block; color:var(--muted); font-size:.8rem; margin-top:.15rem; word-break:break-word; }
+  .badge { display:inline-flex; align-items:center; gap:.35rem; border-radius:999px; padding:.14rem .55rem; font-size:.78rem; font-weight:650; white-space:nowrap; border:1px solid var(--line2); }
+  .badge::before { content:""; width:.45rem; height:.45rem; border-radius:50%; background:currentColor; }
+  .badge.active { color:var(--accent); border-color:#2c6138; background:rgba(109,212,126,.08); }
+  .badge.expired { color:var(--warn); border-color:#6b5a22; background:rgba(227,179,65,.08); }
+  .badge.revoked { color:var(--bad); border-color:#7a3a35; background:rgba(239,107,95,.08); }
+  .badge.engine-lite { color:var(--info); border-color:#2d4a6b; background:rgba(88,166,255,.08); }
+  .badge.engine-full { color:#c9a0ff; border-color:#5b3f7d; background:rgba(179,146,240,.1); }
+  .date { white-space:nowrap; font-variant-numeric:tabular-nums; } .sub { display:block; color:var(--muted); font-size:.78rem; margin-top:.1rem; white-space:nowrap; }
+  .acts { display:flex; flex-wrap:wrap; gap:.3rem; min-width:170px; }
+  .empty { text-align:center; color:var(--muted); padding:1.6rem 0; }
+  .toast { position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:var(--panel2); border:1px solid var(--accent); border-radius:10px; padding:.6rem 1rem; z-index:50; box-shadow:0 8px 30px rgba(0,0,0,.5); max-width:min(92vw,32rem); }
+  .toast.error { border-color:var(--bad); color:#ffb4ac; }
+  @media (max-width:900px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid2 { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">♞</span>
+    <div><strong>Stockfish License</strong><small>Panneau d’administration</small></div>
+  </div>
+  <div class="top-actions">
+    <a class="btn small" href="/commandes">Commandes</a>
+    <button id="btn-refresh" class="btn small" type="button" hidden>Actualiser</button>
+    <button id="btn-logout" class="btn small" type="button" hidden>Déconnexion</button>
+  </div>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="login-view" class="login-wrap" hidden>
+    <div class="card">
+      <span class="logo" aria-hidden="true">🔐</span>
+      <h1>Connexion administrateur</h1>
+      <p class="muted small">Saisissez le secret <code class="mono">ADMIN_TOKEN</code> configuré dans les variables de votre Worker Cloudflare. Il reste uniquement dans cet onglet.</p>
+      <form id="login-form" autocomplete="off">
+        <label class="field"><span>Jeton administrateur</span>
+          <input id="login-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" spellcheck="false" required>
+        </label>
+        <p id="login-error" class="msg error" role="alert" hidden></p>
+        <button id="login-submit" class="btn primary" type="submit" style="width:100%;margin-top:.55rem">Se connecter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" hidden>
+    <div class="stats" aria-label="Statistiques">
+      <div class="stat"><span class="n" id="stat-total">–</span><span class="l">Clés au total</span></div>
+      <div class="stat active"><span class="n" id="stat-active">–</span><span class="l">Actives</span></div>
+      <div class="stat expired"><span class="n" id="stat-expired">–</span><span class="l">Expirées</span></div>
+      <div class="stat revoked"><span class="n" id="stat-revoked">–</span><span class="l">Révoquées</span></div>
+      <div class="stat"><span class="n" id="stat-activations">–</span><span class="l">Activations d’appareils</span></div>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Générer une clé de licence</h2>
+        <p class="muted small">La durée commence à la création de la clé. L’expiration et la révocation sont contrôlées par le serveur.</p>
+        <form id="gen-form" autocomplete="off">
+          <label class="field"><span>Moteur autorisé par la clé</span>
+            <select id="gen-engine">
+              <option value="lite" selected>Lite uniquement (moteur léger)</option>
+              <option value="full">Complet uniquement (Stockfish 19 complet)</option>
+            </select>
+          </label>
+          <p class="hint">Une clé Lite n’ouvre que le moteur Lite ; une clé Complet n’ouvre que le moteur Complet. Les deux ne sont pas interchangeables. Pour un client ayant l’option +2 €, générez une clé Lite (pass) et une clé Complet distincte (option), de même durée.</p>
+          <label class="field"><span>Durée de validité</span>
+            <select id="gen-preset">
+              <option value="3600">1 heure</option>
+              <option value="86400" selected>1 jour (24 h)</option>
+              <option value="604800">7 jours</option>
+              <option value="2592000">30 jours</option>
+              <option value="7776000">90 jours</option>
+              <option value="custom">Durée personnalisée…</option>
+            </select>
+          </label>
+          <div id="custom-wrap" class="row" hidden>
+            <label class="field" style="flex:1 1 8rem"><span>Durée</span><input id="gen-value" type="number" min="1" max="9999" step="1" value="45"></label>
+            <label class="field" style="flex:1 1 8rem"><span>Unité</span>
+              <select id="gen-unit"><option value="60">minutes</option><option value="3600" selected>heures</option><option value="86400">jours</option></select>
+            </label>
+          </div>
+          <label class="field"><span>Utilisations (appareils)</span>
+            <select id="gen-uses">
+              <option value="single" selected>1 seule activation (un appareil)</option>
+              <option value="multi">Plusieurs appareils…</option>
+              <option value="unlimited">Illimitée</option>
+            </select>
+          </label>
+          <label id="multi-wrap" class="field" hidden><span>Nombre maximum d’appareils</span>
+            <input id="gen-max" type="number" min="2" max="10000" step="1" value="3">
+          </label>
+          <label class="field"><span>Note (optionnel)</span>
+            <input id="gen-note" type="text" maxlength="160" placeholder="Nom du client, commande, remarque…">
+          </label>
+          <p id="gen-preview" class="hint"></p>
+          <button id="gen-submit" class="btn primary" type="submit">Générer la clé</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Votre clé</h2>
+        <div id="created-empty">
+          <p class="muted small">Les clés générées apparaissent ici. Copiez la clé et envoyez-la à l’utilisateur avec l’adresse du serveur de licences. Dans l’e-mail, remplacez {{MOTEUR}} par Lite ou Complet selon le moteur de la clé.</p>
+          <p class="hint">Chaque clé a une durée, un moteur (Lite ou Complet), une limite d’appareils et peut être révoquée à tout moment.</p>
+        </div>
+        <div id="created-card" hidden>
+          <div class="keybox"><code id="new-key"></code><button id="btn-copy-key" class="btn small primary" type="button">Copier</button></div>
+          <p id="new-meta" class="small"></p>
+          <p class="hint">Conservez cette clé : elle reste visible dans la liste ci-dessous.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filtrer les clés">
+          <button type="button" data-status="all" class="active">Toutes</button>
+          <button type="button" data-status="active">Actives</button>
+          <button type="button" data-status="expired">Expirées</button>
+          <button type="button" data-status="revoked">Révoquées</button>
+        </div>
+        <input id="search" class="search" type="text" placeholder="Rechercher une clé ou une note…" aria-label="Rechercher">
+      </div>
+      <p id="list-count" class="muted small" style="margin-top:0"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Clé</th><th>Moteur</th><th>Statut</th><th>Créée</th><th>Expire</th><th>Activée</th><th>Appareils</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="keys-body"></tbody>
+        </table>
+      </div>
+      <p id="list-empty" class="empty" hidden>Aucune clé pour ce filtre.</p>
+    </section>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SESSION_KEY = 'sf_admin_token';
+  const DURATION_MIN = 60;
+  const DURATION_MAX = 10 * 365 * 86400;
+  const MAX_DEVICES = 10000;
+
+  let token = '';
+  let filter = 'all';
+  let query = '';
+  let serverSkew = 0;
+  let searchTimer = 0;
+  let loadSeq = 0;
+  let currentKey = '';
+  let toastTimer = 0;
+
+  /* ------------------------------------------------------------ helpers */
+  function toast(message, isError = false) {
+    const el = $('#toast');
+    el.textContent = message;
+    el.classList.toggle('error', !!isError);
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, isError ? 5000 : 3000);
+  }
+  function serverNow() { return Date.now() + serverSkew; }
+  function fmtDate(ms) {
+    if (!ms) return '—';
+    try { return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ms)); }
+    catch { return new Date(ms).toLocaleString(); }
+  }
+  function relTime(target, now = serverNow()) {
+    const diff = target - now;
+    let rem = Math.abs(diff);
+    const chunks = [];
+    for (const [label, ms] of [['j', 86400000], ['h', 3600000], ['min', 60000], ['s', 1000]]) {
+      if (chunks.length >= 2) break;
+      const v = Math.floor(rem / ms);
+      if (v > 0) { chunks.push(v + ' ' + label); rem -= v * ms; }
+    }
+    if (!chunks.length) chunks.push('0 s');
+    const phrase = chunks.join(' ');
+    return diff >= 0 ? 'dans ' + phrase : 'il y a ' + phrase;
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function engineLabel(engine) { return engine === 'full' ? 'Complet' : 'Lite'; }
+
+  class ApiError extends Error {
+    constructor(message, status) { super(message); this.name = 'ApiError'; this.status = status; }
+  }
+  function handleUnauthorized() {
+    token = '';
+    try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+    showLogin('Jeton administrateur invalide ou expiré.');
+  }
+  async function api(path, options = {}) {
+    const headers = { Accept: 'application/json' };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (token) headers.Authorization = 'Bearer ' + token;
+    let res;
+    try { res = await fetch('/api/admin' + path, { ...options, headers: { ...headers, ...(options.headers || {}) } }); }
+    catch { throw new ApiError('Impossible de joindre le serveur. Vérifiez votre connexion.', 0); }
+    let data = null;
+    try { data = await res.json(); } catch { /* non-JSON response */ }
+    if (res.status === 401) { handleUnauthorized(); throw new ApiError((data && data.error) || 'Jeton administrateur invalide ou expiré.', 401); }
+    if (!res.ok || !data || data.ok === false) throw new ApiError((data && data.error) || ('Erreur du serveur (HTTP ' + res.status + ').'), res.status);
+    return data;
+  }
+
+  /* ------------------------------------------------------------ auth views */
+  function showLogin(message = '') {
+    $('#login-view').hidden = false;
+    $('#app-view').hidden = true;
+    $('#btn-refresh').hidden = true;
+    $('#btn-logout').hidden = true;
+    const err = $('#login-error');
+    err.hidden = !message;
+    if (message) err.textContent = message;
+    $('#login-token').disabled = false;
+    $('#login-submit').disabled = false;
+    $('#login-submit').textContent = 'Se connecter';
+  }
+  function showApp() {
+    $('#login-view').hidden = true;
+    $('#app-view').hidden = false;
+    $('#btn-refresh').hidden = false;
+    $('#btn-logout').hidden = false;
+  }
+
+  /* ------------------------------------------------------------ stats + list */
+  function renderStats(stats) {
+    $('#stat-total').textContent = stats.total;
+    $('#stat-active').textContent = stats.active;
+    $('#stat-expired').textContent = stats.expired;
+    $('#stat-revoked').textContent = stats.revoked;
+    $('#stat-activations').textContent = stats.activations;
+  }
+
+  function renderList(data) {
+    const body = $('#keys-body');
+    const items = data.items || [];
+    const now = serverNow();
+    $('#list-count').textContent = plural(data.total, 'clé trouvée', 'clés trouvées') + (query ? ' pour « ' + query + ' »' : '');
+    $('#list-empty').hidden = items.length > 0;
+    body.innerHTML = items.map((it) => {
+      const st = it.status;
+      const stLabel = st === 'active' ? 'Active' : st === 'expired' ? 'Expirée' : 'Révoquée';
+      const expireSub = st === 'active' ? relTime(it.expiresAt, now) : (st === 'expired' ? relTime(it.expiresAt, now) : (it.revokedAt ? 'révoquée ' + relTime(it.revokedAt, now) : '—'));
+      const maxLabel = it.maxActivations === 0 ? '∞' : it.maxActivations;
+      const actTitle = (it.activations || []).map((a) => a.installId + ' — ' + fmtDate(a.activatedAt)).join('\n');
+      const actAttr = actTitle ? ` title="${esc(actTitle)}"` : '';
+      const activatedSub = it.activationsUsed > 1 && it.lastSeenAt ? `<span class="sub">dernière : ${esc(fmtDate(it.lastSeenAt))}</span>` : '';
+      const eng = it.engine === 'full' ? 'full' : 'lite';
+      const btnRevoke = st === 'revoked'
+        ? `<button class="btn small" type="button" data-act="unrevoke" data-id="${esc(it.id)}">Annuler révocation</button>`
+        : `<button class="btn small danger" type="button" data-act="revoke" data-id="${esc(it.id)}">Révoquer</button>`;
+      return `<tr>
+        <td class="keycell"><code>${esc(it.key)}</code>${it.note ? `<span class="note">${esc(it.note)}</span>` : ''}</td>
+        <td><span class="badge engine-${eng}">${engineLabel(eng)}</span></td>
+        <td><span class="badge ${esc(st)}">${stLabel}</span></td>
+        <td><span class="date">${esc(fmtDate(it.createdAt))}</span></td>
+        <td><span class="date">${esc(fmtDate(it.expiresAt))}</span><span class="sub">${esc(expireSub)}</span></td>
+        <td><span class="date">${it.activatedAt ? esc(fmtDate(it.activatedAt)) : '—'}</span>${activatedSub}</td>
+        <td${actAttr}><span class="date">${it.activationsUsed} / ${maxLabel}</span>${it.lastSeenAt && it.activationsUsed ? `<span class="sub">vu ${esc(relTime(it.lastSeenAt, now))}</span>` : '<span class="sub">jamais activée</span>'}</td>
+        <td><div class="acts">${btnRevoke}
+          <button class="btn small" type="button" data-act="reset" data-id="${esc(it.id)}" ${it.activationsUsed ? '' : 'disabled'}>Libérer</button>
+          <button class="btn small danger" type="button" data-act="delete" data-id="${esc(it.id)}">Supprimer</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  let refreshPromise = null;
+  async function refreshAll({ silent = false } = {}) {
+    if (!token) return;
+    if (refreshPromise) return refreshPromise;
+    const seq = ++loadSeq;
+    const qs = new URLSearchParams({ status: filter, q: query, limit: '200', offset: '0' });
+    const p = (async () => {
+      try {
+        const [ov, list] = await Promise.all([api('/overview'), api('/licenses?' + qs.toString())]);
+        if (seq !== loadSeq) return;
+        serverSkew = (ov.serverTime || Date.now()) - Date.now();
+        renderStats(ov.stats);
+        renderList(list);
+        updatePreview();
+      } catch (e) {
+        if (e.status !== 401 && !silent) toast(e.message, true);
+        throw e;
+      }
+    })();
+    refreshPromise = p;
+    try { await p; } finally { if (refreshPromise === p) refreshPromise = null; }
+  }
+
+  /* ------------------------------------------------------------ generator */
+  function readGenerator() {
+    const engine = $('#gen-engine').value === 'full' ? 'full' : 'lite';
+    const preset = $('#gen-preset').value;
+    const uses = $('#gen-uses').value;
+    let durationSeconds;
+    if (preset === 'custom') {
+      const n = Number($('#gen-value').value);
+      const unit = Number($('#gen-unit').value);
+      durationSeconds = Number.isFinite(n) && n > 0 && Number.isFinite(unit) ? Math.round(n * unit) : NaN;
+    } else durationSeconds = Number(preset);
+    let maxActivations;
+    if (uses === 'single') maxActivations = 1;
+    else if (uses === 'unlimited') maxActivations = 0;
+    else maxActivations = Number($('#gen-max').value);
+    const note = $('#gen-note').value.trim();
+    return { durationSeconds, maxActivations, note, engine, preset, uses };
+  }
+  function durationProblem(seconds) {
+    if (!Number.isInteger(seconds) || seconds < DURATION_MIN) return 'La durée minimale est de 1 minute.';
+    if (seconds > DURATION_MAX) return 'La durée maximale est de 10 ans.';
+    return '';
+  }
+  function activationProblem(n) {
+    if (!Number.isInteger(n) || n < 0 || n > MAX_DEVICES) return 'Choisissez entre 1 et ' + MAX_DEVICES + ' appareils (ou Illimitée).';
+    if (n === 0) return '';
+    if (n < 1) return 'Le nombre d’appareils doit être au moins 1.';
+    return '';
+  }
+  function updatePreview() {
+    const g = readGenerator();
+    const custom = g.preset === 'custom';
+    const multi = g.uses === 'multi';
+    $('#custom-wrap').hidden = !custom;
+    $('#multi-wrap').hidden = !multi;
+    $('#gen-max').disabled = !multi;
+    $('#gen-value').disabled = !custom;
+    $('#gen-unit').disabled = !custom;
+    const el = $('#gen-preview');
+    const problem = custom ? durationProblem(g.durationSeconds) : '';
+    if (problem) { el.textContent = problem; el.style.color = 'var(--bad)'; return; }
+    if (g.uses === 'multi') {
+      const ap = activationProblem(g.maxActivations);
+      if (ap) { el.textContent = ap; el.style.color = 'var(--bad)'; return; }
+    }
+    const expiresAt = serverNow() + g.durationSeconds * 1000;
+    el.style.color = '';
+    el.textContent = 'Clé ' + engineLabel(g.engine) + ' · expire le ' + fmtDate(expiresAt) + ' (' + relTime(expiresAt) + ').';
+  }
+
+  /* ------------------------------------------------------------ actions */
+  async function onGenerate(e) {
+    e.preventDefault();
+    const g = readGenerator();
+    const problem = durationProblem(g.durationSeconds) || activationProblem(g.maxActivations);
+    if (problem) { toast(problem, true); return; }
+    const btn = $('#gen-submit');
+    btn.disabled = true; btn.textContent = 'Génération…';
+    try {
+      const data = await api('/licenses', { method: 'POST', body: JSON.stringify({ durationSeconds: g.durationSeconds, maxActivations: g.maxActivations, note: g.note, engine: g.engine }) });
+      const lic = data.license;
+      currentKey = lic.key;
+      $('#created-empty').hidden = true;
+      $('#created-card').hidden = false;
+      $('#new-key').textContent = lic.key;
+      const maxLabel = lic.maxActivations === 0 ? 'illimitée' : plural(lic.maxActivations, 'appareil', 'appareils');
+      $('#new-meta').textContent = 'Clé ' + engineLabel(lic.engine) + ' · expire le ' + fmtDate(lic.expiresAt) + ' (' + relTime(lic.expiresAt) + ') · ' + maxLabel + (lic.note ? ' · ' + lic.note : '');
+      $('#gen-note').value = '';
+      toast('Clé ' + engineLabel(lic.engine) + ' générée.');
+      await refreshAll({ silent: true });
+    } catch (err) {
+      if (err.status !== 401) toast(err.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Générer la clé';
+    }
+  }
+
+  async function onTableAction(e) {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn || btn.disabled) return;
+    const act = btn.dataset.act, id = btn.dataset.id;
+    let path, method = 'POST', body, okMsg, question;
+    if (act === 'revoke') {
+      question = 'Révoquer cette clé ? Les appareils qui l’utilisent seront bloqués à la prochaine vérification.';
+      path = '/licenses/' + encodeURIComponent(id) + '/revoke'; body = JSON.stringify({ revoked: true }); okMsg = 'Clé révoquée.';
+    } else if (act === 'unrevoke') {
+      question = 'Annuler la révocation de cette clé ?';
+      path = '/licenses/' + encodeURIComponent(id) + '/revoke'; body = JSON.stringify({ revoked: false }); okMsg = 'Révocation annulée.';
+    } else if (act === 'reset') {
+      question = 'Libérer tous les appareils de cette clé ? Elle pourra être réactivée sur de nouveaux appareils.';
+      path = '/licenses/' + encodeURIComponent(id) + '/reset-activations'; body = undefined; okMsg = 'Appareils libérés.';
+    } else if (act === 'delete') {
+      question = 'Supprimer définitivement cette clé et ses activations ? Cette action est irréversible.';
+      path = '/licenses/' + encodeURIComponent(id); method = 'DELETE'; okMsg = 'Clé supprimée.';
+    } else return;
+    if (!confirm(question)) return;
+    btn.disabled = true;
+    try {
+      await api(path, { method, body });
+      toast(okMsg);
+      await refreshAll({ silent: true });
+    } catch (err) {
+      if (err.status !== 401) toast(err.message, true);
+      btn.disabled = false;
+    }
+  }
+
+  async function copyCurrentKey() {
+    if (!currentKey) return;
+    try { await navigator.clipboard.writeText(currentKey); toast('Clé copiée.'); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = currentKey; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+      toast(ok ? 'Clé copiée.' : 'Copie impossible : sélectionnez la clé manuellement.', !ok);
+    }
+  }
+
+  /* ------------------------------------------------------------ wiring */
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const value = $('#login-token').value.trim();
+    const err = $('#login-error');
+    if (!value) { err.hidden = false; err.textContent = 'Saisissez le jeton administrateur.'; return; }
+    token = value;
+    $('#login-submit').disabled = true; $('#login-submit').textContent = 'Vérification…';
+    err.hidden = true;
+    try {
+      await refreshAll();
+      try { sessionStorage.setItem(SESSION_KEY, token); } catch { /* ignore */ }
+      $('#login-token').value = '';
+      showApp();
+    } catch (ex) {
+      token = '';
+      if (ex.status !== 401) { err.hidden = false; err.textContent = ex.message; }
+      $('#login-submit').disabled = false; $('#login-submit').textContent = 'Se connecter';
+    }
+  });
+  $('#btn-logout').addEventListener('click', () => {
+    token = '';
+    try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+    showLogin();
+  });
+  $('#btn-refresh').addEventListener('click', () => {
+    refreshAll().then(() => toast('Liste actualisée.')).catch(() => {});
+  });
+  $('#filters').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-status]');
+    if (!b) return;
+    filter = b.dataset.status;
+    for (const x of document.querySelectorAll('#filters button')) x.classList.toggle('active', x === b);
+    refreshAll({ silent: true }).catch(() => {});
+  });
+  $('#search').addEventListener('input', (e) => {
+    query = e.target.value.trim();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { refreshAll({ silent: true }).catch(() => {}); }, 250);
+  });
+  for (const id of ['#gen-engine', '#gen-preset', '#gen-value', '#gen-unit', '#gen-uses', '#gen-max']) {
+    $(id).addEventListener('input', updatePreview);
+    $(id).addEventListener('change', updatePreview);
+  }
+  $('#gen-form').addEventListener('submit', onGenerate);
+  $('#keys-body').addEventListener('click', onTableAction);
+  $('#btn-copy-key').addEventListener('click', copyCurrentKey);
+  setInterval(() => {
+    if (!token || document.hidden) return;
+    refreshAll({ silent: true }).catch(() => {});
+  }, 30000);
+
+  (async function boot() {
+    try { token = sessionStorage.getItem(SESSION_KEY) || ''; } catch { token = ''; }
+    if (!token) { showLogin(); return; }
+    try {
+      await refreshAll();
+      showApp();
+    } catch (e) {
+      if (e.status !== 401) showLogin(e.message);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

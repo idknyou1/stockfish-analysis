@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stockfish Analysis</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="ph">
+  <div class="brand"><img src="icons/icon32.png" alt="" width="24" height="24"><strong data-i18n="app.title">Stockfish Analysis</strong></div>
+  <select id="p-lang" aria-label="Language"><option value="auto" data-i18n="lang.auto">Automatic</option><option value="en">English</option><option value="fr">Français</option></select>
+</header>
+
+<section class="pcard">
+  <div class="status-row"><span id="page-dot" class="dot"></span><span id="page-status" class="grow"></span></div>
+  <div class="row stack">
+    <button id="p-analyze" class="btn primary" data-i18n="pop.analyze" disabled>Analyze this page</button>
+    <button id="p-live" class="btn" data-i18n="pop.live" disabled>Live analysis (bot games)</button>
+  </div>
+  <p id="p-hint" class="fineprint"></p>
+</section>
+
+<section class="pcard">
+  <div class="status-row"><span id="eng-dot" class="dot"></span><span id="eng-status" class="grow" data-i18n="pop.engine.checking">Checking Stockfish…</span><button id="p-license" class="btn small ghost" data-i18n="lic.manage">License</button><button id="p-test" class="btn small" data-i18n="pop.engine.test">Test</button></div>
+  <p id="eng-detail" class="fineprint"></p>
+  <p id="eng-license" class="fineprint"></p>
+</section>
+
+<section class="pcard links">
+  <button id="p-dashboard" class="btn" data-i18n="pop.dashboard">Open dashboard</button>
+  <button id="p-settings" class="btn ghost" data-i18n="pop.settings">Settings</button>
+</section>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

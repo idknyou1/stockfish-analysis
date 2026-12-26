@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "Stockfish Analysis for Chess.com" },
+  "extDescription": { "message": "Free, local Stockfish analysis of completed Chess.com games, plus live analysis against bots. Runs entirely in your browser." },
+  "actionTitle": { "message": "Stockfish Analysis" },
+  "cmdAnalyze": { "message": "Analyze the game or position on this Chess.com page" },
+  "cmdLive": { "message": "Toggle live analysis (bot games and analysis boards only)" }
+}

@@ -1,0 +1,38 @@
+Objet : Ta licence Stockfish Analysis — clé d'activation
+
+Bonjour {{PRENOM}},
+
+Voici ta clé de licence pour l'extension Stockfish Analysis.
+
+Clé de licence : {{CLE}}
+Moteur de cette clé : {{MOTEUR}} (Lite ou Complet)
+Serveur de licences : https://api.stockfish-license.workers.dev
+Valable jusqu'au : {{DATE_EXPIRATION}}
+
+Important : chaque clé ne débloque qu'un seul moteur.
+- Une clé Lite débloque uniquement le moteur Lite.
+- Une clé Complet débloque uniquement le moteur Complet.
+Une clé Lite n'ouvre pas le moteur Complet, et une clé Complet n'ouvre pas le moteur Lite.
+
+Installation et activation :
+1. Installe l'extension Stockfish Analysis dans Chrome (dossier ou lien fourni). Si tu l'installes manuellement : ouvre chrome://extensions, active « Mode développeur », puis clique sur « Charger l'extension non empaquetée » et sélectionne le dossier de l'extension.
+   - Pour une clé Lite : utilise l'archive lite standard (ZIP, 1,3 Mo).
+   - Pour une clé Complet : utilise l'archive complète (ZIP, 76,4 Mo) dont le lien figure plus bas.
+2. Ouvre le tableau de bord de l'extension Stockfish Analysis.
+3. Choisis la version de Stockfish correspondant à ta clé : dans « Réglages » → « Version de Stockfish », sélectionne « Légère (chargement rapide, par défaut) » pour une clé Lite, ou « Complète (plus forte, plus lourde) » pour une clé Complet. Si la fenêtre d'activation est ouverte au premier lancement, clique sur « Fermer » pour accéder aux réglages, puis rouvre-la avec le bouton « Licence ».
+4. Dans la fenêtre « Activation de la licence », vérifie que le moteur indiqué (« Moteur à débloquer ») correspond à ta clé (Lite ou Complet) et que l'adresse du serveur de licences est bien : https://api.stockfish-license.workers.dev
+5. Colle la clé de licence ci-dessus, puis clique sur « Activer ».
+6. Clique sur « Tester Stockfish » pour vérifier que le moteur démarre correctement.
+
+Archive du moteur Stockfish 19 complet (pour les clés Complet) :
+- Télécharge l'archive complète (ZIP, 76,4 Mo) : https://mega.nz/file/ae5mXawY#uulxbk7ZHhXBc60NjGxfetiBYnOfi4Rt5B0vJO-c8Lo
+- Décompresse-la, puis charge le dossier Stockfish-Analysis dans Chrome à la place de la version lite (même procédure qu'au point 1).
+- Dans les réglages de l'extension, choisis « Version de Stockfish : Complète (plus forte, plus lourde) » avant d'activer ta clé Complet, puis clique sur « Tester Stockfish ».
+
+Important : sans clé valide pour la version sélectionnée, le moteur Stockfish ne démarre pas. La clé est vérifiée en ligne au démarrage et régulièrement. Conserve-la précieusement et ne la partage pas.
+
+En cas de problème, réponds simplement à cet e-mail.
+
+Bon jeu et bonnes analyses !
+
+{{SIGNATURE}}

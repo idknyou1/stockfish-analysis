@@ -1,0 +1,10 @@
+{
+  "lite": {
+    "js": "stockfish-19-lite-single.js",
+    "wasm": "stockfish-19-lite-single.wasm"
+  },
+  "full": {
+    "js": "stockfish-19-single.js",
+    "wasm": "stockfish-19-single.wasm"
+  }
+}

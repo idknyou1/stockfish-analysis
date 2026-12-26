@@ -1,0 +1,20 @@
+# Déploiement optionnel en ligne de commande (Wrangler).
+# Pour le déploiement via le tableau de bord Cloudflare, voir README.md :
+# copiez simplement license-server/worker.js dans l'éditeur du Worker.
+
+name = "stockfish-license"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Reliez votre base D1 « stockfish-licenses » ici.
+# L'identifiant se trouve dans Cloudflare > Storage & databases > D1 SQL Database > stockfish-licenses.
+[[d1_databases]]
+binding = "DB"
+database_name = "stockfish-licenses"
+database_id = "REMPLACEZ_PAR_L_ID_DE_VOTRE_BASE_D1"
+
+# Le secret ADMIN_TOKEN ne se met pas dans ce fichier :
+#   npx wrangler secret put ADMIN_TOKEN
+# Puis :
+#   npx wrangler d1 execute stockfish-licenses --remote --file=schema.sql
+#   npx wrangler deploy
