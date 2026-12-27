@@ -609,12 +609,15 @@
       </div>
 
       <form id="checkoutForm" novalidate>
+        <label class="checkout-label" for="checkoutPseudo">Votre pseudo</label>
+        <input class="checkout-input" type="text" id="checkoutPseudo" name="pseudo" autocomplete="nickname" maxlength="40" placeholder="Votre pseudo" required aria-describedby="checkoutPseudoError">
+        <p class="checkout-error" id="checkoutPseudoError" role="alert" hidden>Merci de saisir un pseudo (2 à 40 caractères).</p>
         <label class="checkout-label" for="checkoutEmail">Votre e-mail (pour recevoir votre clé de licence)</label>
         <input class="checkout-input" type="email" id="checkoutEmail" name="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required aria-describedby="checkoutError">
         <p class="checkout-error" id="checkoutError" role="alert" hidden>Merci de saisir une adresse e-mail valide.</p>
         <button class="btn btn-gold" type="submit" id="checkoutSubmit">Payer 11,99 € avec PayPal</button>
       </form>
-      <p class="checkout-trust">Votre e-mail est joint à la commande · Paiement sécurisé par PayPal dans un nouvel onglet · Sans reconduction</p>
+      <p class="checkout-trust">Votre pseudo et votre e-mail sont joints à la commande · Paiement sécurisé par PayPal dans un nouvel onglet · Sans reconduction</p>
       <p class="checkout-alt">
         <button class="checkout-link" type="button" data-open-activation>J’ai déjà une clé — comment l’activer ?</button>
       </p>

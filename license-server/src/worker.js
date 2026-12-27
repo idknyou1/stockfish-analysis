@@ -164,6 +164,11 @@ export function validateOrderPayload(body) {
   if (body.addon !== undefined && typeof body.addon !== 'boolean') return { ok: false, error: 'Option moteur invalide.' };
   const addon = body.addon === true;
 
+  const pseudo = typeof body.pseudo === 'string' ? body.pseudo.trim() : '';
+  if (!pseudo || pseudo.length < 2 || pseudo.length > 40 || /[\u0000-\u001f\u007f]/.test(pseudo)) {
+    return { ok: false, error: 'Pseudo invalide (2 à 40 caractères).' };
+  }
+
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!email || email.length > 254 || /[\u0000-\u001f\u007f]/.test(email) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return { ok: false, error: 'Adresse e-mail invalide.' };
@@ -172,7 +177,7 @@ export function validateOrderPayload(body) {
   return {
     ok: true,
     value: {
-      ref, email, planId, addon, plan,
+      ref, pseudo, email, planId, addon, plan,
       totalCents: plan.priceCents + (addon ? ORDER_ADDON_CENTS : 0),
     },
   };
@@ -200,6 +205,7 @@ function orderFromRow(row) {
   return {
     id: row.id,
     ref: row.ref,
+    pseudo: row.pseudo || '',
     email: row.email,
     planId: row.plan_id,
     planName: row.plan_name,
@@ -370,12 +376,12 @@ async function handleCreateOrder(request, env) {
     return json({ ok: false, error: 'Trop de commandes en peu de temps. Réessayez dans une minute.' }, 429, { ...ACT_CORS, 'retry-after': '60' });
   }
 
-  const { ref, email, planId, addon, plan, totalCents } = parsed.value;
+  const { ref, pseudo, email, planId, addon, plan, totalCents } = parsed.value;
   const id = crypto.randomUUID();
   try {
     await env.DB.prepare(
-      'INSERT INTO orders (id, ref, email, plan_id, plan_name, duration_label, addon, total_cents, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    ).bind(id, ref, email, planId, plan.name, plan.durationLabel, addon ? 1 : 0, totalCents, 'EUR', 'pending', now, now).run();
+      'INSERT INTO orders (id, ref, pseudo, email, plan_id, plan_name, duration_label, addon, total_cents, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(id, ref, pseudo, email, planId, plan.name, plan.durationLabel, addon ? 1 : 0, totalCents, 'EUR', 'pending', now, now).run();
     return json({ ok: true, ref, createdAt: now }, 201, ACT_CORS);
   } catch (e) {
     // A retried submission with the same reference is idempotent and never reveals existing data.
@@ -598,6 +604,9 @@ async function adminOrdersList(env, url) {
   const now = Date.now();
   const status = url.searchParams.get('status') || 'all';
   const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
+  const sort = (url.searchParams.get('sort') || 'created_at').trim().toLowerCase();
+  const dir = (url.searchParams.get('dir') || 'desc').trim().toLowerCase() === 'asc' ? 'ASC' : 'DESC';
+  const sortCol = ({ created_at: 'created_at', email: 'email', pseudo: 'pseudo', ref: 'ref', status: 'status' })[sort] || 'created_at';
   const limit = intParam(url.searchParams.get('limit'), 100, 1, 200);
   const offset = intParam(url.searchParams.get('offset'), 0, 0, 1000000);
 
@@ -605,13 +614,14 @@ async function adminOrdersList(env, url) {
   const params = [];
   if (ORDER_STATUSES.includes(status)) { clauses.push('status = ?'); params.push(status); }
   if (q) {
-    clauses.push('(instr(upper(ref), upper(?)) > 0 OR instr(lower(email), lower(?)) > 0 OR instr(lower(plan_name), lower(?)) > 0)');
-    params.push(q, q, q);
+    clauses.push('(instr(upper(ref), upper(?)) > 0 OR instr(lower(email), lower(?)) > 0 OR instr(lower(pseudo), lower(?)) > 0 OR instr(lower(plan_name), lower(?)) > 0)');
+    params.push(q, q, q, q);
   }
   const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
+  const orderBy = sortCol === 'created_at' ? `ORDER BY created_at ${dir}, ref DESC` : `ORDER BY ${sortCol} ${dir}, created_at DESC, ref DESC`;
 
   const totalRow = await env.DB.prepare(`SELECT COUNT(*) AS n FROM orders ${where}`).bind(...params).first();
-  const rows = await env.DB.prepare(`SELECT * FROM orders ${where} ORDER BY created_at DESC, ref DESC LIMIT ? OFFSET ?`)
+  const rows = await env.DB.prepare(`SELECT * FROM orders ${where} ${orderBy} LIMIT ? OFFSET ?`)
     .bind(...params, limit, offset).all();
   const items = ((rows && rows.results) || []).map(orderFromRow);
 

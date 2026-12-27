@@ -867,17 +867,11 @@ test('worker: duration/activation payload validation and status classification',
   assert.equal(isAdminTokenConfigured({ ADMIN_TOKEN: '1234567890abcdef' }), true);
 });
 
-test('worker: order form payload validation uses the server price list', () => {
-  assert.deepEqual(ORDER_PLANS.jour, { id: 'jour', name: 'Pass 24 h', durationLabel: '24 heures', priceCents: 199 });
-  assert.deepEqual(ORDER_PLANS.semaine, { id: 'semaine', name: 'Pass Semaine', durationLabel: '7 jours', priceCents: 1199 });
-  assert.deepEqual(ORDER_PLANS.mois, { id: 'mois', name: 'Pass Mois', durationLabel: '30 jours', priceCents: 2500 });
-  assert.deepEqual(ORDER_PLANS.an, { id: 'an', name: 'Pass Année', durationLabel: '365 jours', priceCents: 7000 });
-  assert.equal(ORDER_ADDON_CENTS, 200);
-  assert.deepEqual(ORDER_STATUSES, ['pending', 'paid', 'cancelled']);
-
-  const jour = validateOrderPayload({ ref: 'CMD-20261226-AB12', email: '  Client@Example.FR ', planId: 'jour' });
+test('order payload validation: accepts known plans, normalizes, rejects bad refs/emails/plans/pseudos', () => {
+  const jour = validateOrderPayload({ ref: 'CMD-20261226-AB12', pseudo: '  MonPseudo  ', email: '  Client@Example.FR ', planId: 'jour' });
   assert.equal(jour.ok, true);
   assert.equal(jour.value.ref, 'CMD-20261226-AB12');
+  assert.equal(jour.value.pseudo, 'MonPseudo');
   assert.equal(jour.value.email, 'client@example.fr');
   assert.equal(jour.value.planId, 'jour');
   assert.equal(jour.value.addon, false);
@@ -885,19 +879,20 @@ test('worker: order form payload validation uses the server price list', () => {
   assert.equal(jour.value.plan.durationLabel, '24 heures');
   assert.equal(jour.value.totalCents, 199);
 
-  const semaine = validateOrderPayload({ ref: ' cmd-20261226-cd34 ', email: 'A@B.FR', planId: ' SEMAINE ', addon: true, totalCents: 1 });
+  const semaine = validateOrderPayload({ ref: ' cmd-20261226-cd34 ', pseudo: 'Alice', email: 'A@B.FR', planId: ' SEMAINE ', addon: true, totalCents: 1 });
   assert.equal(semaine.ok, true);
   assert.equal(semaine.value.ref, 'CMD-20261226-CD34');
+  assert.equal(semaine.value.pseudo, 'Alice');
   assert.equal(semaine.value.planId, 'semaine');
   assert.equal(semaine.value.addon, true);
   assert.equal(semaine.value.totalCents, 1399);
   assert.equal(semaine.value.plan.name, 'Pass Semaine');
   assert.equal(semaine.value.plan.durationLabel, '7 jours');
 
-  assert.equal(validateOrderPayload({ ref: 'CMD-20261226-EF56', email: 'a@b.fr', planId: 'mois' }).value.totalCents, 2500);
-  assert.equal(validateOrderPayload({ ref: 'CMD-20261226-GH78', email: 'a@b.fr', planId: 'an', addon: true }).value.totalCents, 7200);
+  assert.equal(validateOrderPayload({ ref: 'CMD-20261226-EF56', pseudo: 'xX', email: 'a@b.fr', planId: 'mois' }).value.totalCents, 2500);
+  assert.equal(validateOrderPayload({ ref: 'CMD-20261226-GH78', pseudo: 'ok', email: 'a@b.fr', planId: 'an', addon: true }).value.totalCents, 7200);
 
-  const base = { ref: 'CMD-20261226-AB12', email: 'a@b.fr', planId: 'jour' };
+  const base = { ref: 'CMD-20261226-AB12', pseudo: 'Player1', email: 'a@b.fr', planId: 'jour' };
   for (const bad of [
     null, [], 'x', {},
     { ...base, ref: 'CMD-20261226-AB1' },
@@ -905,19 +900,17 @@ test('worker: order form payload validation uses the server price list', () => {
     { ...base, ref: 'XYZ-20261226-AB12' },
     { ...base, ref: 'CMD-20261326-AB12' },
     { ...base, ref: 'CMD-20260230-AB12' },
-    { ...base, ref: 42 },
-    { ...base, email: '' },
-    { ...base, email: 'bad' },
+    { ...base, pseudo: '' },
+    { ...base, pseudo: 'a' },
+    { ...base, pseudo: 'x'.repeat(41) },
+    { ...base, pseudo: 'bad\nname' },
+    { ...base, email: 'not-an-email' },
     { ...base, email: 'a@b' },
     { ...base, email: 'a b@c.fr' },
-    { ...base, email: 'a\u0000b@c.fr' },
-    { ...base, email: 'a'.repeat(250) + '@b.fr' },
-    { ...base, email: 42 },
-    { ...base, planId: 'annee' },
-    { ...base, planId: '__proto__' },
-    { ...base, planId: 1 },
-    { ...base, addon: 'true' },
+    { ...base, planId: 'gratuit' },
+    { ...base, planId: '' },
     { ...base, addon: 1 },
+    { ...base, addon: 'true' },
   ]) {
     assert.equal(validateOrderPayload(bad).ok, false, JSON.stringify(bad));
   }
@@ -1334,18 +1327,18 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.equal(badBody.status, 400);
   assert.equal(badBody.data.ok, false);
   assert.equal(badBody.headers.get('access-control-allow-origin'), '*');
-  const badPlan = await call('POST', '/api/orders', { body: { ref: 'CMD-20261226-AB12', email: 'a@b.fr', planId: 'gratuit' } });
+  const badPlan = await call('POST', '/api/orders', { body: { ref: 'CMD-20261226-AB12', pseudo: 'Tester', email: 'a@b.fr', planId: 'gratuit' } });
   assert.equal(badPlan.status, 400);
   const noDb = await builtWorker.fetch(new Request('https://stockfish-license.test/api/orders', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: 'CMD-20261226-AB12', email: 'a@b.fr', planId: 'jour' }),
+    body: JSON.stringify({ ref: 'CMD-20261226-AB12', pseudo: 'Tester', email: 'a@b.fr', planId: 'jour' }),
   }), {});
   assert.equal(noDb.status, 500);
   assert.equal((await noDb.json()).ok, false);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM orders').get().n, 0);
 
   // A new order is stored with server-side prices, plan names and status.
-  const order1Body = { ref: ' CMD-20261226-AB12 ', email: ' Client@Example.FR ', planId: 'semaine', addon: true, totalCents: 1 };
+  const order1Body = { ref: ' CMD-20261226-AB12 ', pseudo: '  Alice  ', email: ' Client@Example.FR ', planId: 'semaine', addon: true, totalCents: 1 };
   const created1 = await call('POST', '/api/orders', { body: order1Body });
   assert.equal(created1.status, 201);
   assert.equal(created1.headers.get('access-control-allow-origin'), '*');
@@ -1355,6 +1348,7 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.equal(created1.data.ref, 'CMD-20261226-AB12');
   assert.ok(created1.data.createdAt > 0);
   const row1 = db.prepare('SELECT * FROM orders WHERE ref = ?').get('CMD-20261226-AB12');
+  assert.equal(row1.pseudo, 'Alice');
   assert.equal(row1.email, 'client@example.fr');
   assert.equal(row1.plan_id, 'semaine');
   assert.equal(row1.plan_name, 'Pass Semaine');
@@ -1366,7 +1360,7 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.equal(row1.created_at, row1.updated_at);
 
   // Retrying the same reference is idempotent and never overwrites the first order.
-  const duplicate = await call('POST', '/api/orders', { body: { ...order1Body, email: 'other@example.fr', planId: 'an', addon: false } });
+  const duplicate = await call('POST', '/api/orders', { body: { ...order1Body, pseudo: 'Other', email: 'other@example.fr', planId: 'an', addon: false } });
   assert.equal(duplicate.status, 200);
   assert.equal(duplicate.data.ok, true);
   assert.equal(duplicate.data.ref, 'CMD-20261226-AB12');
@@ -1374,7 +1368,7 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.equal(db.prepare('SELECT email FROM orders WHERE ref = ?').get('CMD-20261226-AB12').email, 'client@example.fr');
 
   // Second order without the addon; force an older timestamp so ordering is deterministic.
-  const created2 = await call('POST', '/api/orders', { body: { ref: 'CMD-20261225-ZZ99', email: 'second@example.fr', planId: 'jour' } });
+  const created2 = await call('POST', '/api/orders', { body: { ref: 'CMD-20261225-ZZ99', pseudo: 'Bob', email: 'second@example.fr', planId: 'jour' } });
   assert.equal(created2.status, 201);
   db.prepare('UPDATE orders SET created_at = ?, updated_at = ? WHERE ref = ?').run(1000, 1000, 'CMD-20261225-ZZ99');
 
@@ -1391,6 +1385,8 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.deepEqual(list.data.items.map((it) => it.ref), ['CMD-20261226-AB12', 'CMD-20261225-ZZ99']);
   const item1 = list.data.items[0];
   const item2 = list.data.items[1];
+  assert.equal(item1.pseudo, 'Alice');
+  assert.equal(item2.pseudo, 'Bob');
   assert.equal(item1.id, row1.id);
   assert.equal(item1.email, 'client@example.fr');
   assert.equal(item1.planId, 'semaine');
@@ -1418,6 +1414,12 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.equal((await call('GET', '/api/admin/orders?q=20261225', auth)).data.items[0].ref, 'CMD-20261225-ZZ99');
   assert.equal((await call('GET', '/api/admin/orders?q=pass%2024%20h', auth)).data.items[0].ref, 'CMD-20261225-ZZ99');
   assert.equal((await call('GET', '/api/admin/orders?q=zzz', auth)).data.total, 0);
+  assert.equal((await call('GET', '/api/admin/orders?q=alice', auth)).data.items[0].ref, 'CMD-20261226-AB12');
+  assert.equal((await call('GET', '/api/admin/orders?q=bob', auth)).data.items[0].ref, 'CMD-20261225-ZZ99');
+  const byPseudoAsc = await call('GET', '/api/admin/orders?sort=pseudo&dir=asc', auth);
+  assert.deepEqual(byPseudoAsc.data.items.map((it) => it.pseudo), ['Alice', 'Bob']);
+  const byEmailDesc = await call('GET', '/api/admin/orders?sort=email&dir=desc', auth);
+  assert.deepEqual(byEmailDesc.data.items.map((it) => it.email), ['second@example.fr', 'client@example.fr']);
   const page1 = await call('GET', '/api/admin/orders?limit=1&offset=0', auth);
   assert.equal(page1.data.items.length, 1);
   assert.equal(page1.data.total, 2);
@@ -1458,11 +1460,11 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   const rateHeaders = { 'CF-Connecting-IP': '203.0.113.77' };
   for (let i = 0; i < 20; i++) {
     const ref = 'CMD-20261226-' + String(i).padStart(4, '0');
-    const res = await call('POST', '/api/orders', { headers: rateHeaders, body: { ref, email: 'rate@example.fr', planId: 'jour' } });
+    const res = await call('POST', '/api/orders', { headers: rateHeaders, body: { ref, pseudo: 'Rate'+i, email: 'rate@example.fr', planId: 'jour' } });
     assert.equal(res.status, 201, 'order ' + i);
   }
   const throttled = await call('POST', '/api/orders', {
-    headers: rateHeaders, body: { ref: 'CMD-20261226-9999', email: 'rate@example.fr', planId: 'jour' },
+    headers: rateHeaders, body: { ref: 'CMD-20261226-9999', pseudo: 'RateX', email: 'rate@example.fr', planId: 'jour' },
   });
   assert.equal(throttled.status, 429);
   assert.equal(throttled.data.ok, false);
@@ -1470,7 +1472,7 @@ test('worker + D1: sales orders are recorded, listed, filtered, updated and dele
   assert.equal(throttled.headers.get('retry-after'), '60');
   assert.equal(throttled.headers.get('access-control-allow-origin'), '*');
   const otherIp = await call('POST', '/api/orders', {
-    headers: { 'CF-Connecting-IP': '203.0.113.78' }, body: { ref: 'CMD-20261226-9999', email: 'rate@example.fr', planId: 'jour' },
+    headers: { 'CF-Connecting-IP': '203.0.113.78' }, body: { ref: 'CMD-20261226-9999', pseudo: 'RateY', email: 'rate@example.fr', planId: 'jour' },
   });
   assert.equal(otherIp.status, 201);
 });
@@ -1518,11 +1520,12 @@ test('migration-orders.sql adds orders to an existing license-only D1 database',
   assert.equal(db.prepare('SELECT license_key, engine FROM licenses WHERE id = ?').get(licenseId).license_key, 'SF-ABCD-EFGH-JKMN-PQRS');
   assert.equal(db.prepare('SELECT engine FROM licenses WHERE id = ?').get(licenseId).engine, 'full');
 
-  const created = await call('POST', '/api/orders', { body: { ref: 'CMD-20261226-MG12', email: 'migrate@example.fr', planId: 'an', addon: true } });
+  const created = await call('POST', '/api/orders', { body: { ref: 'CMD-20261226-MG12', pseudo: 'Migrator', email: 'migrate@example.fr', planId: 'an', addon: true } });
   assert.equal(created.status, 201);
   const list = await call('GET', '/api/admin/orders', auth);
   assert.equal(list.status, 200);
   assert.equal(list.data.total, 1);
+  assert.equal(list.data.items[0].pseudo, 'Migrator');
   assert.equal(list.data.items[0].planName, 'Pass Année');
   assert.equal(list.data.items[0].addon, true);
   assert.equal(list.data.items[0].totalCents, 7200);

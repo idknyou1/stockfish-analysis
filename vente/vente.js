@@ -112,6 +112,15 @@
     return String(value || '').trim().toLowerCase();
   }
 
+  function isValidPseudo(value) {
+    var v = String(value || '').trim();
+    return v.length >= 2 && v.length <= 40 && !/[\u0000-\u001f\u007f]/.test(v);
+  }
+
+  function normalizePseudo(value) {
+    return String(value || '').trim();
+  }
+
   function makeOrderRef(email, planId) {
     var now = new Date();
     var date = String(now.getFullYear()) + pad2(now.getMonth() + 1) + pad2(now.getDate());
@@ -129,6 +138,16 @@
   function getSavedEmail() {
     try { return window.localStorage.getItem(CONFIG.lastEmailKey) || ''; }
     catch (e) { return ''; }
+  }
+
+  function getSavedPseudo() {
+    try { return window.localStorage.getItem(CONFIG.lastPseudoKey || 'sf_last_pseudo') || ''; }
+    catch (e) { return ''; }
+  }
+
+  function saveSavedPseudo(value) {
+    try { window.localStorage.setItem(CONFIG.lastPseudoKey || 'sf_last_pseudo', normalizePseudo(value)); }
+    catch (e) { /* stockage local indisponible */ }
   }
 
   function saveEmail(email) {
@@ -396,7 +415,15 @@
     var form = $('#checkoutForm');
     var input = $('#checkoutEmail');
     var error = $('#checkoutError');
+    var pseudoInput = $('#checkoutPseudo');
+    var pseudoError = $('#checkoutPseudoError');
     if (form) form.reset();
+    if (pseudoInput) {
+      pseudoInput.value = getSavedPseudo();
+      pseudoInput.classList.remove('invalid');
+      pseudoInput.setAttribute('aria-invalid', 'false');
+    }
+    if (pseudoError) pseudoError.hidden = true;
     if (input) {
       input.value = prefill;
       input.classList.remove('invalid');
@@ -412,9 +439,12 @@
     rememberFocus(trigger);
     fillCheckout(planId);
     openModal();
+    var pseudoInput = $('#checkoutPseudo');
     var input = $('#checkoutEmail');
     var card = $('.checkout-card', modal);
-    if (input && !input.value) {
+    if (pseudoInput && !pseudoInput.value) {
+      try { pseudoInput.focus({ preventScroll: true }); } catch (e) {}
+    } else if (input && !input.value) {
       try { input.focus({ preventScroll: true }); } catch (e) {}
     } else if (card && typeof card.focus === 'function') {
       try { card.focus({ preventScroll: true }); } catch (e) {}
@@ -437,7 +467,7 @@
     ];
     /* L’e-mail saisi part avec le paiement : le champ « custom » est
        transmis au vendeur dans le détail de la transaction PayPal. */
-    if (order.email) params.push(['custom', order.email]);
+    if (order.email || order.pseudo) params.push(['custom', (order.pseudo ? order.pseudo + ' | ' : '') + (order.email || '')]);
     params.push(['charset', 'utf-8']);
     return 'https://www.paypal.com/cgi-bin/webscr?' + params.map(function (p) {
       return p[0] + '=' + encodeURIComponent(p[1]);
@@ -461,6 +491,7 @@
       '',
       'Je viens d’effectuer le paiement PayPal de ma commande :',
       '',
+      '• Pseudo : ' + (order.pseudo || ''),
       '• Offre : ' + order.planNom + ' (' + order.duree + ')'
     ];
     if (order.addon) {
@@ -595,6 +626,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ref: order.ref,
+          pseudo: order.pseudo,
           email: order.email,
           planId: order.planId,
           addon: !!order.addon
@@ -607,7 +639,7 @@
     } catch (e) { /* le récapitulatif PayPal et l'e-mail restent disponibles */ }
   }
 
-  function submitOrder(email) {
+  function submitOrder(pseudo, email) {
     var p = current.plan;
     var addon = isAddonChecked();
     var total = p.prix + (addon ? MOTEUR_COMPLET.prix : 0);
@@ -621,19 +653,22 @@
       total: total,
       duree: p.duree,
       adminDuree: p.adminDuree,
+      pseudo: normalizePseudo(pseudo),
       email: normalizeEmail(email),
       date: new Date().toISOString()
     };
+    current.pseudo = order.pseudo;
     current.email = order.email;
-    /* Le clic sur « Payer avec PayPal » valide l’e-mail, ouvre le paiement
-       dans la foulée (e-mail transmis avec la commande) et enregistre le
+    saveSavedPseudo(order.pseudo);
+    /* Le clic sur "Payer avec PayPal" valide le pseudo et l'e-mail, ouvre le paiement
+       dans la foulée (coordonnées transmises avec la commande) et enregistre le
        bon de commande côté serveur pour la page /commandes. */
     var opened = openPaypalWindow(buildPaypalUrl(order));
     recordOrder(order);
     showInstructions(order, opened);
   }
 
-  /* ---------- Étape 3 : activation dans l’extension ---------- */
+  /* ---------- étape 3 : activation dans l'extension ---------- */
   function openActivation(trigger) {
     if (!modal) return;
     rememberFocus(trigger);
@@ -735,19 +770,34 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!current) return;
-        var email = emailInput ? emailInput.value.trim() : '';
+        var pseudoInput = $('#checkoutPseudo');
+        var pseudoErr = $('#checkoutPseudoError');
+        var pseudo = normalizePseudo(pseudoInput && pseudoInput.value);
+        var email = normalizeEmail(emailInput && emailInput.value);
+        var pseudoOk = isValidPseudo(pseudo);
+        if (pseudoErr) pseudoErr.hidden = pseudoOk;
+        if (pseudoInput) {
+          pseudoInput.classList.toggle('invalid', !pseudoOk);
+          pseudoInput.setAttribute('aria-invalid', String(!pseudoOk));
+        }
+        var ok = isValidEmail(email);
         var err = $('#checkoutError');
-        if (!isValidEmail(email)) {
-          if (err) err.hidden = false;
-          if (emailInput) {
-            emailInput.classList.add('invalid');
-            emailInput.setAttribute('aria-invalid', 'true');
-            emailInput.focus();
-          }
+        if (err) err.hidden = ok;
+        if (emailInput) {
+          emailInput.classList.toggle('invalid', !ok);
+          emailInput.setAttribute('aria-invalid', String(!ok));
+        }
+        if (!pseudoOk) {
+          try { pseudoInput && pseudoInput.focus(); } catch (ex) {}
           return;
         }
-        if (err) err.hidden = true;
-        submitOrder(email);
+        if (!ok) {
+          try { emailInput && emailInput.focus(); } catch (ex) {}
+          return;
+        }
+        saveSavedEmail(email);
+        saveSavedPseudo(pseudo);
+        submitOrder(pseudo, email);
       });
     }
 

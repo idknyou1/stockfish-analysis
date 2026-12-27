@@ -36,6 +36,7 @@ CREATE INDEX IF NOT EXISTS idx_activations_license ON activations (license_id);
 CREATE TABLE IF NOT EXISTS orders (
   id              TEXT PRIMARY KEY,
   ref             TEXT NOT NULL UNIQUE,       -- référence CMD-AAAAMMJJ-XXXX affichée au client
+  pseudo          TEXT NOT NULL DEFAULT '',  -- pseudo choisi par le client
   email           TEXT NOT NULL,              -- e-mail du client (minuscules)
   plan_id         TEXT NOT NULL,              -- jour | semaine | mois | an
   plan_name       TEXT NOT NULL,              -- libellé au moment de la commande
@@ -50,4 +51,5 @@ CREATE TABLE IF NOT EXISTS orders (
 
 CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders (created_at);
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders (status);
-CREATE INDEX IF NOT EXISTS idx_orders_email ON orders (email);
+CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(email);
+CREATE INDEX IF NOT EXISTS idx_orders_pseudo ON orders(pseudo);

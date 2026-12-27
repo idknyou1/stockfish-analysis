@@ -129,13 +129,26 @@
           <button type="button" data-status="paid">Payées</button>
           <button type="button" data-status="cancelled">Annulées</button>
         </div>
-        <input id="search" class="search" type="search" placeholder="Référence, e-mail ou offre…" aria-label="Rechercher une commande">
+        <input id="search" class="search" type="search" placeholder="Référence, pseudo, e-mail ou offre..." aria-label="Rechercher une commande">
+        <div class="sorts">
+          <label class="muted small" for="sortBy" style="margin:0">Trier par</label>
+          <select id="sortBy" aria-label="Trier les commandes">
+            <option value="created_at">Date</option>
+            <option value="pseudo">Pseudo</option>
+            <option value="email">E-mail</option>
+            <option value="status">Statut</option>
+          </select>
+          <select id="sortDir" aria-label="Ordre de tri">
+            <option value="desc">Décroissant</option>
+            <option value="asc">Croissant</option>
+          </select>
+        </div>
       </div>
       <p id="list-count" class="muted small" style="margin-top:0"></p>
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th>Commande</th><th>Client</th><th>Offre</th><th>Option</th><th>Montant</th><th>Statut</th><th>Actions</th>
+            <th>Commande</th><th>Pseudo</th><th>E-mail</th><th>Offre</th><th>Option</th><th>Montant</th><th>Statut</th><th>Actions</th>
           </tr></thead>
           <tbody id="orders-body"></tbody>
         </table>
@@ -159,6 +172,8 @@
   let token = '';
   let filter = 'all';
   let query = '';
+  let sortBy = 'created_at';
+  let sortDir = 'desc';
   let searchTimer = 0;
   let loadSeq = 0;
   let toastTimer = 0;
@@ -262,6 +277,7 @@
         : '<span class="muted">Non</span>';
       return `<tr>
         <td><code class="ref">${esc(it.ref)}</code><span class="sub">${esc(fmtDate(it.createdAt))}</span></td>
+        <td class="pseudocell"><span class="pseudo">${esc(it.pseudo || '—')}</span><button class="link-btn" type="button" data-act="copy-pseudo" data-pseudo="${esc(it.pseudo || '')}">Copier le pseudo</button></td>
         <td class="emailcell"><span class="email">${esc(it.email)}</span><button class="link-btn" type="button" data-act="copy-email" data-email="${esc(it.email)}">Copier l’e-mail</button></td>
         <td>${esc(it.planName)}<span class="sub">${esc(it.durationLabel)}</span></td>
         <td>${addon}</td>
@@ -275,7 +291,7 @@
   async function refreshAll({ silent = false } = {}) {
     if (!token) return;
     const seq = ++loadSeq;
-    const qs = new URLSearchParams({ status: filter, q: query, limit: '200', offset: '0' });
+    const qs = new URLSearchParams({ status: filter, q: query, sort: sortBy, dir: sortDir, limit: '200', offset: '0' });
     try {
       const data = await api('/orders?' + qs.toString());
       if (seq !== loadSeq) return;
@@ -313,6 +329,8 @@
   }
 
   async function onListClick(e) {
+    const copyPseudoBtn = e.target.closest('button[data-act="copy-pseudo"]');
+    if (copyPseudoBtn) { copyEmail(copyPseudoBtn.dataset.pseudo || ''); return; }
     const copyBtn = e.target.closest('button[data-act="copy-email"]');
     if (copyBtn) { copyEmail(copyBtn.dataset.email || ''); return; }
     const delBtn = e.target.closest('button[data-act="delete"]');
